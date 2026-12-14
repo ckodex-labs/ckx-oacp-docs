@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Open Agent Continuity Protocol: exact work handoffs without inherited execution authority.">
-<title>OACP | The continuity record</title>
+<title>OACP | Hand off work, not authority</title>
 <link rel="icon" type="image/svg+xml" href="assets/ds3/mark-a2-favicon.svg">
 <link rel="stylesheet" href="assets/ds3/styles.css">
 <link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/ds3/dotbg.js"></script>
 <script defer src="assets/site.js"></script>
 </head>
 <body>
@@ -17,6 +16,7 @@
 <header class="ck-shell__header site-header">
   <a class="wordmark site-target" href="./">CKODEX / OACP</a>
   <nav class="site-nav" aria-label="Documentation">
+    <a class="site-target" href="#walkthrough">Walkthrough</a>
     <a class="site-target" href="#records">Records</a>
     <a class="site-target" href="#implement">Implement</a>
     <a class="site-target" href="#rollout">Rollout</a>
@@ -27,45 +27,53 @@
 <main class="ck-shell__main site-main" id="main" tabindex="-1">
 <section class="intro ck-measure" aria-labelledby="title">
   <p class="site-kicker">Open Agent Continuity Protocol</p>
-  <h1 id="title">The continuity record</h1>
-  <p class="lede">A handoff carries a scoped record of work. The receiver can adopt that record without gaining permission to act.</p>
+  <h1 id="title">Hand off work, not authority.</h1>
+  <p class="lede">A coding agent hands off a documentation change at one Git revision. The receiver can accept the work as data. Publishing still requires its own authorization.</p>
+  <p class="site-scope"><strong>Public documentation only.</strong> An isolated fixture was tested. No public specification, runnable fixture, or production qualification is included.</p>
+</section>
+<section id="walkthrough" aria-labelledby="walkthrough-title">
+  <h2 id="walkthrough-title">A receiving path, worked end to end</h2>
+  <p>Illustrative outcomes, not a wire example or a live test.</p>
+  <ol class="walk-steps">
+    <li><h3>Verify the offer</h3><p>Check the signature and binding to the intended receiver, the exact Git revision, and the expiry. A wrong recipient, changed revision, or expired offer must not be accepted as valid.</p></li>
+    <li><h3>Record the decision</h3><p>For the valid offer in this example, record <strong>Accepted as data</strong>. The receiver may also defer, reject, or quarantine an offer. None of these outcomes grants permission to publish.</p></li>
+    <li><h3>Deny the unapproved publish</h3><p>The receiver has adopted the data, but there is no current authorization for this publish operation. Refuse it before any write. A valid signature does not change that result.</p></li>
+    <li><h3>Replay without repeating work</h3><p>Redeliver the same offer and return the original recorded decision. Separately, if an authorized effect was already recorded, return its recorded result rather than reissuing it. If the effect’s outcome is unknown, reconcile it before any retry.</p></li>
+  </ol>
 </section>
 <section id="records" aria-labelledby="record-title">
   <h2 id="record-title">Capsule, offer, decision.</h2>
-  <figure class="ck-quiet figure">
-    <div class="diagram" data-drafting>
-      <div class="draft-bg" aria-hidden="true"></div>
-      <svg viewBox="0 0 660 166" role="img" aria-labelledby="diagram-title diagram-desc">
-        <title id="diagram-title">Three handoff records</title>
-        <desc id="diagram-desc">The capsule describes the work. The offer binds that capsule to a receiver. The decision records the receiver's disposition. The diagram does not represent a signed or authorized effect.</desc>
-        <g class="boxes"><rect x="20" y="35" width="184" height="82"/><rect x="238" y="35" width="184" height="82"/><rect x="456" y="35" width="184" height="82"/></g>
-        <g class="flow" data-edge="kernel-flow"><path d="M210 75H232 M210 79H232"/><path d="M428 75H450 M428 79H450"/></g>
-        <g class="record-label" text-anchor="middle"><text x="112" y="72">Capsule</text><text x="330" y="72">Offer</text><text x="548" y="72">Decision</text></g>
-        <g class="record-note" text-anchor="middle"><text x="112" y="98">Work and evidence</text><text x="330" y="98">Audience and expiry</text><text x="548" y="98">Data disposition</text></g>
-        <text class="record-caption" x="20" y="146">Record flow · not an execution grant</text>
-      </svg>
-    </div>
-    <figcaption>Illustrative record flow. No signature, proof, or live decision is represented.</figcaption>
+  <figure class="ck-quiet figure relation">
+    <ol class="record-chain" aria-label="Relations between the three records">
+      <li><strong>Capsule</strong><span>Describes the work and its evidence obligations.</span></li>
+      <li><strong>Offer</strong><span>Binds that exact signed capsule to a receiver and expiry.</span></li>
+      <li><strong>Decision</strong><span>Records what the receiver did with that offer.</span></li>
+    </ol>
+    <figcaption>These relations describe a data handoff, not an authorization path.</figcaption>
   </figure>
   <dl class="records">
     <div><dt>Continuation capsule</dt><dd>Identifies the work, its intent, the exact subject revision, evidence obligations, and disclosure limits.</dd></div>
     <div><dt>Handoff offer</dt><dd>Binds one exact signed capsule to the intended receiver and expiry. Duplicate deliveries are scoped to authenticated parties and the same offer.</dd></div>
     <div><dt>Handoff decision</dt><dd>Records whether the receiver accepted the data, deferred, rejected, or quarantined it. Acceptance is not a destination grant.</dd></div>
   </dl>
-  <div class="ck-quiet example">
-    <p class="site-kicker">Illustrative example · not wire format</p>
-    <p>A coding agent hands off a documentation change tied to one Git revision. A receiver accepts the capsule as data. Publishing still requires a separate decision under the destination’s policy and current evidence.</p>
-  </div>
 </section>
 <section id="implement" aria-labelledby="implement-title">
-  <h2 id="implement-title">Implement the receiving path.</h2>
-  <ol><li>Keep the existing <code>oacp.v1</code> contract intact. Select the signed <code>oacp.v3alpha1</code> local fixture explicitly.</li><li>Check the signed bytes, intended receiver, subject revision, and expiry before adopting the data.</li><li>Keep the adoption decision separate from effect authorization. Reconcile current state and trust material before relying on a permit.</li><li>Test replay against the same journal. The original signed decision remains intact; the recorded effect does not happen again.</li></ol>
+  <h2 id="implement-title">Implementation boundaries</h2>
+  <dl class="records">
+    <div><dt>Journal</dt><dd>Durable records of receiver decisions and effect claims. Reconnecting is not permission to repeat a claim.</dd></div>
+    <div><dt>Reconciliation</dt><dd>A check of the destination’s current state and trust evidence before relying on authority for an effect.</dd></div>
+    <div><dt>Effect authorization</dt><dd>A separate, current grant for a specific operation at a specific destination. The capsule, offer, and adoption decision are not that grant.</dd></div>
+  </dl>
+  <p>This guide is descriptive. It does not supply the wire format, signature encoding, error catalog, or a runnable conformance package.</p>
 </section>
 <section id="rollout" aria-labelledby="rollout-title">
   <h2 id="rollout-title">Upgrade readers before writers.</h2>
-  <details><summary>Before enabling new writes</summary><p>Verify every active, standby, replay, or recovery reader that can receive the new records. Pause new effects, reconcile in-flight work, and retain the previous journal.</p></details>
-  <details><summary>When a reader is unknown or incompatible</summary><p>Hold activation. Keep journals separate. Never strip trust fields from signed bytes to make an old decoder accept them.</p></details>
-  <details><summary>When recovery is necessary</summary><p>Reconcile effects against the actual target before any replay or restoration. An unknown result stays on hold.</p></details>
+  <p><strong>Do not remove trust fields from signed content</strong> to make an older reader accept it.</p>
+  <ul>
+    <li>Verify every active, standby, replay, or recovery reader that can receive the new records before enabling writes.</li>
+    <li>If a reader is unknown or incompatible, hold activation and keep journals separate.</li>
+    <li>Pause new effects and reconcile uncertain outcomes against the actual destination. Never restore a snapshot and blindly resend its effects.</li>
+  </ul>
 </section>
 </main>
 <aside class="ck-shell__margin evidence" aria-labelledby="evidence-title">

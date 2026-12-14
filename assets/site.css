@@ -41,3 +41,17 @@ details p{margin:0 0 var(--ck-sp-3)}
 .site-footer p{margin:0}
 @media(max-width:560px){.records div{grid-template-columns:1fr;gap:var(--ck-sp-1)}.diagram{display:none}.figure{border:0}.figure figcaption{border:0;padding:0}.theme-label{margin-inline-start:0}.site-footer{justify-content:start}}
 @media(forced-colors:active){.site-target:focus-visible,summary:focus-visible{outline:2px solid Highlight;outline-offset:2px}}
+
+/* The worked example and record relations are always visible. */
+.site-scope{border-inline-start:var(--ck-rule) solid var(--ck-fg-1);padding-inline-start:var(--ck-sp-3);margin-block:var(--ck-sp-4) 0}
+.walk-steps{padding-inline-start:2rem;margin-block:var(--ck-sp-4)}
+.walk-steps li{border-block-start:var(--ck-stroke-1) solid var(--ck-hairline-strong);padding:var(--ck-sp-3) 0 var(--ck-sp-2) var(--ck-sp-2)}
+.walk-steps li::marker{font-family:var(--ck-ff-mono);font-weight:600}
+.walk-steps h3{margin:0 0 var(--ck-sp-1)}
+.walk-steps p{margin:0}
+.record-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.record-chain li{padding:var(--ck-sp-4);border-inline-end:var(--ck-stroke-1) solid var(--ck-hairline-strong)}
+.record-chain li:last-child{border-inline-end:0}
+.record-chain strong,.record-chain span{display:block}
+.record-chain span{margin-top:var(--ck-sp-2)}
+@media(max-width:650px){.record-chain{grid-template-columns:1fr}.record-chain li{border-inline-end:0;border-block-end:var(--ck-stroke-1) solid var(--ck-hairline-strong)}.record-chain li:last-child{border-block-end:0}.relation.figure{border:var(--ck-stroke-1) solid var(--ck-hairline-strong)}.relation figcaption{padding:var(--ck-sp-3) var(--ck-sp-4);border-top:var(--ck-stroke-1) solid var(--ck-hairline)}}
