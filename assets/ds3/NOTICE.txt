@@ -1,0 +1,3 @@
+CKODEX-DS-3 Evidence Editorial stylesheet and DotBg v3: Apache-2.0; see LICENSE.txt.
+The three self-hosted font families carry their separate SIL Open Font License notices in fonts/.
+These notices cover the assets only, not the OACP software or specifications.
