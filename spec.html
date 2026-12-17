@@ -4,32 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Open Agent Continuity Protocol: exact work handoffs without inherited execution authority.">
-<title>OACP | Continuity specification</title>
+<title>OACP v1.1.0 | Specification</title>
 <link rel="icon" type="image/svg+xml" href="assets/ds3/mark-a2-favicon.svg">
 <link rel="stylesheet" href="assets/ds3/styles.css">
 <link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/ds3/dotbg.js"></script>
 <script defer src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/spec.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="OACP reading guide">
 </head>
 <body>
-<a class="site-skip" href="#main">Skip to content</a>
-<div class="ck-shell ck-shell--document site-shell">
-<header class="ck-shell__header site-header">
-  <a class="wordmark site-target" href="./">CKODEX / OACP</a>
-  <nav class="site-nav" aria-label="Documentation">
-<a class="site-target" href="index.html#walkthrough">Walkthrough</a>
-<a class="site-target" href="spec.html">Specification</a>
-<a class="site-target" href="wire.html">Wire dictionary</a>
-<a class="site-target" href="spec.html#vectors">Worked cases</a>
-</nav>
-  <label class="theme-label" for="theme">Theme</label>
-  <select id="theme" class="site-target"><option value="ledger">Ledger</option><option value="vault">Vault</option><option value="hc">High contrast</option></select>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ck-shell ck-shell--document">
+<header class="ck-shell__header mast">
+<a class="ck-masthead" href="index.html"><img src="assets/ds3/mark-a2-favicon.svg" alt="" width="24" height="24"><span class="ck-masthead__brand">CKODEX</span><span class="ck-masthead__crumb">/ OACP</span></a>
+<nav aria-label="Documentation"><a href="index.html">Overview</a><a href="spec.html" aria-current="page">Specification</a><a href="wire.html">Wire Reference</a></nav>
+<select id="theme" aria-label="Theme"><option value="ledger">Ledger</option><option value="vault">Vault</option><option value="hc">High contrast</option></select>
 </header>
-<main class="ck-shell__main site-main" id="main" tabindex="-1">
-<section class="intro"><p class="site-kicker">Open Agent Continuity Protocol · v1.1</p><h1>Continuity specification</h1>
+<main class="ck-shell__main site-main spec" id="main" tabindex="-1">
+<section class="intro"><p class="site-kicker">Open Agent Continuity Protocol · v1.1.0</p><h1>Specification</h1><nav class="jump" aria-label="Specification sections"><a href="#base">Base</a><a href="#signed">Continuity</a><a href="#source">Disclosure</a><a href="#delivery">Delivery</a><a href="#effects">Effects</a><a href="#ascp">ASCP</a><a href="#vectors">Cases</a><a href="index.html#flow">Diagrams</a></nav>
 <p class="lede">A receiver can preserve work across a change of agent without inheriting the sender’s permissions. This specification defines what crosses that boundary and which decisions remain local.</p>
-<p>Release revision <strong>v1.1.0</strong> integrates the existing <a href="#signed">v3alpha1 preview</a> alongside the <a href="#base">v1 base</a>. Neither package changes name. The preview is opt-in. The release number selects no wire format. No reference implementation is designated.</p>
-<p>The processing rules and <a href="wire.html">wire dictionary</a> define the contract for each stated scope. The walkthrough, mappings and worked cases are explanatory. A base implementation need not support the preview. Identify the package and operations supported when claiming conformance. No runtime, provider, adapter or deployment is certified here.</p></section>
+<p><strong>OACP v1.1.0</strong> is a stable minor release. It incorporates <a href="#signed">governed continuity</a> into the protocol and preserves the <a href="#base">v1 base</a> unchanged. No reference implementation is designated.</p>
+<p>The processing rules and <a href="wire.html">wire reference</a> define the normative v1.1.0 contract. The walkthrough, mappings and worked cases are explanatory. A v1 base implementation can continue to exchange base messages. A v1.1.0 conformance claim must identify the supported operations and wire binding and follow the governed continuity rules for those operations. Base support alone does not establish v1.1.0 conformance. No runtime, provider, adapter or deployment is certified here.</p></section>
 
 <section id="base"><h2>Base handoff</h2>
 <p>The proto3 package <a href="wire.html#v1">oacp.v1</a> defines a bounded task and broker evaluation. In a <a href="wire.html#v1-HandoffCapsule">HandoffCapsule</a>, identify the kind as <code>HandoffCapsule</code> and supply an API version in the <code>oacp.</code> namespace. The document value <code>oacp.v1alpha1</code> is an example, distinct from the protobuf package and the release revision.</p>
@@ -38,17 +34,17 @@
 <li>Bind the workspace to its repository, base branch and work branch. Preserve allowed and denied paths, forbidden actions and human approval requirements. Set the assurance level <code>gal</code> to at least one and supply a network policy. Require at least one evidence item and a signed receipt. Treat missing requirements as validation failures.</li>
 <li>For <code>oacp.v1.HandoffBrokerService/EvaluateCapsule</code>, submit the capsule, target manifest, actor and workspace. Evaluate against local policy, starting with read-only access and requiring approval for privileged operations. Return the authorization result and reason, with an optional receipt. An absent receipt cannot discharge a signed-receipt requirement.</li>
 </ol>
-<p>The broker’s decision is local. This base schema supplies no portable signature suite, universal authorization policy or cross-domain grant. A v1 receipt or authorization does not satisfy signed-profile validation. To project a task into the preview, resolve exact revisions, assign new continuity, work and capsule identifiers, preserve denials and open evidence obligations, and obtain disclosure approval. Stop if a restriction cannot be preserved. Do not relabel a v1 message or fall back to it after a signed-profile failure.</p></section>
+<p>The broker’s decision is local. This base schema supplies no portable signature suite, universal authorization policy or cross-domain grant. A v1 receipt or authorization does not satisfy v1.1.0 signed record validation. To carry a base task into governed continuity, resolve exact revisions, assign new continuity, work and capsule identifiers, preserve denials and open evidence obligations, and obtain disclosure approval. Stop if a restriction cannot be preserved. Do not relabel a v1 message or fall back to it after a signed record failure.</p></section>
 
-<section id="signed"><h2>Signed continuity preview</h2>
-<p><a href="wire.html#v3alpha1">oacp.v3alpha1</a> adds four independently signed records. The strings below are both payload media types and DSSE payload types.</p>
+<section id="signed"><h2>Governed continuity</h2>
+<p>OACP v1.1.0 defines four independently signed records. The <a href="wire.html#v3alpha1">oacp.v3alpha1</a> package name and the following media types are frozen legacy wire identifiers. Each media type is also the DSSE payload type. Preserve the original signed bytes. Do not rename, reinterpret or re-sign a record to change its version.</p>
 <dl>
 <dt><a href="wire.html#v3alpha1-ContinuationCapsule">ContinuationCapsule</a></dt><dd><code>application/vnd.ckodex.oacp.v3alpha1.capsule+json</code></dd>
 <dt><a href="wire.html#v3alpha1-HandoffOffer">HandoffOffer</a></dt><dd><code>application/vnd.ckodex.oacp.v3alpha1.offer+json</code></dd>
 <dt><a href="wire.html#v3alpha1-HandoffDecision">HandoffDecision</a></dt><dd><code>application/vnd.ckodex.oacp.v3alpha1.decision+json</code></dd>
 <dt><a href="wire.html#v3alpha1-ContinuationReceipt">ContinuationReceipt</a></dt><dd><code>application/vnd.ckodex.oacp.v3alpha1.receipt+json</code></dd>
 </dl>
-<p><strong>Sovereign compatibility limit.</strong> The alpha schema’s sole defined nonzero digest value is <code>DIGEST_ALGORITHM_SHA256</code>. This identifies a 32-byte digest in the existing contract. A sovereign policy that excludes SHA-256 must refuse this profile. Do not reinterpret that value as SHA-384, downgrade policy or infer an approved replacement from the digest of this publication.</p>
+<p><strong>Sovereign compatibility limit.</strong> The frozen binding’s sole defined nonzero digest value is <code>DIGEST_ALGORITHM_SHA256</code>. This identifies a 32-byte digest in the existing contract. Sovereign policy must reject this binding. Sovereign exchange requires a separately specified and approved wire binding. This release claims no interoperability with a sovereign binding or adapter profile. Do not reinterpret that value as SHA-384, downgrade policy or infer an approved replacement from the digest of this publication.</p>
 <p>Apply local size and depth bounds before parsing. The signed payload is strict ProtoJSON canonicalized under RFC 8785. Use lower camel case fields, symbolic enums, decimal strings for 64-bit integers, standard padded Base64 for bytes and UTC timestamps with zero, three, six or nine fractional digits, removing redundant trailing groups of three zeros. Include present message and optional fields. Omit absent fields, empty lists and implicit scalar defaults. Keep array order. Reject nulls, duplicates, unknown fields or enum values, alternate names and noncanonical bytes. Binary protobuf serialization is not the signed representation.</p>
 <p>For <a href="wire.html#v3alpha1-SignedRecordReference">SignedRecordReference</a>, verify each object’s recognized media type, present byte count and digest over its exact bytes. The payload and <code>application/vnd.dsse.envelope.v1+json</code> envelope have separate identities. A locator is only a retrieval hint. Any detached payload must equal the enclosed bytes. Verify the DSSE signature over the typed payload using configured trust and permitted algorithms. Bind the signer to the declared principal and role. A key ID or transport identity alone is insufficient. Unknown trust or profile and inadequate freshness block use.</p></section>
 
@@ -60,7 +56,7 @@
 <p>Minimize before disclosure. Omit <code>disclosureProjectionDigest</code> and <code>disclosure.releaseDecision</code> from the canonical capsule for the projection digest. The release authority binds that digest, <code>application/vnd.ckodex.oacp.v3alpha1.disclosure-projection+json</code>, source, destination domain, purpose and permitted handling. Include both omitted values in the final signed capsule. Recompute the projection and check the applicable release. Exclude transcripts, private model state, system instructions, secrets and capability tokens. Treat text as untrusted and apply local retrieval, disclosure and retention controls.</p></section>
 
 <section id="delivery"><h2>Delivery, errors and replay</h2>
-<p>The optional <a href="wire.html#v3alpha1-ContinuityService">oacp.v3alpha1.ContinuityService</a> provides read-only <code>Inspect</code> for permitted issues and fidelity, <code>Offer</code> for delivery and disposition, and <code>Report</code> for idempotent receipt recording and return of payload identity. Offline delivery retains the same checks with provisioned trust and local freshness rules.</p>
+<p>The frozen binding’s optional transport service <a href="wire.html#v3alpha1-ContinuityService">oacp.v3alpha1.ContinuityService</a> provides read-only <code>Inspect</code> for permitted issues and fidelity, <code>Offer</code> for delivery and disposition, and <code>Report</code> for idempotent receipt recording and return of payload identity. Offline delivery retains the same checks with provisioned trust and local freshness rules.</p>
 <ol>
 <li>Require the capsule source as authenticated sender. Match its exact signed capsule reference, intended receiver, release domain and purpose. Require a unique offer ID, idempotency key and at least 16 random nonce bytes. Keep the issue-to-expiry interval inside the capsule interval. Enforce local clock and freshness rules. An empty requested-effect list permits only adoption and reconciliation.</li>
 <li>Scope replay to authenticated sender and destination. Bind offer ID, idempotency key and nonce individually to the verified offer payload digest for the replay window. Persist one initial disposition. Return that decision for an identical replay without adopting twice or starting work. A different digest under any reused key is a replay conflict. Reconsider deferral with a fresh offer. History survives expiry without renewing authority.</li>
@@ -84,7 +80,7 @@
 <p>Agent Client Protocol (ACP) can connect an editor or client to an agent. Agent2Agent (A2A) is a separate potential task-exchange adapter. Neither defines OACP adoption or destination admission. A lost initial response without a known remote task ID calls for reconciliation, not an assumed duplicate-safe resend. No adapter interoperability is asserted.</p></section>
 
 <section id="vectors"><h2>Worked cases</h2>
-<p>These are semantic checks, not signed byte vectors. Assume a receiver permitted to evaluate this profile, a valid source release and one documentation task at a fixed Git revision.</p>
+<p>These are semantic checks, not signed byte vectors. Assume a receiver permitted to evaluate the illustrated binding, a valid source release and one documentation task at a fixed Git revision.</p>
 <dl>
 <dt>1 · Valid offer, no publish grant</dt><dd>Accepting the data is possible. Publication stays blocked. The receiver records no publish effect.</dd>
 <dt>2 · Same offer delivered again</dt><dd>Return the saved disposition. The count of initial decisions remains one. If its grant has expired, the historical result supplies no replacement.</dd>
@@ -96,8 +92,13 @@
 </dl></section>
 
 </main>
-<aside class="ck-shell__margin evidence"><h2>On this page</h2><p><a href="#base">Base handoff</a></p><p><a href="#signed">Signed continuity preview</a></p><p><a href="#source">Source and disclosure</a></p><p><a href="#delivery">Delivery, errors and replay</a></p><p><a href="#effects">Receipts and effects</a></p><p><a href="#ascp">ASCP and adapters</a></p><p><a href="#vectors">Worked cases</a></p><p><a href="manifest.txt">SHA-384 manifest</a></p></aside>
-<footer class="ck-shell__footer site-footer"><p>CKODEX Labs · Open Agent Continuity Protocol</p><p>Documentation only. No public software release or license grant.</p></footer>
-</div>
-</body>
-</html>
+<aside class="ck-shell__margin" aria-labelledby="evidence-title"><div class="ledger">
+<h2 class="label" id="evidence-title">Evidence margin</h2>
+<dl><dt>Protocol revision</dt><dd>OACP v1.1.0 · Stable</dd>
+<dt>Publication scope</dt><dd>Specification and wire reference<br>Public edition<br><a class="target" href="llms.txt">Plain text for AI</a></dd>
+<dt>Document integrity</dt><dd>SHA-384 digests cover the pages and their local assets. They verify file integrity against the manifest.</dd></dl>
+<a class="target" href="manifest.txt">View digest manifest</a>
+<dl><dt>Limits</dt><dd>Conformance depends on the operations and binding claimed. No runtime or deployment is certified.</dd></dl></div></aside>
+<footer class="ck-shell__footer"><div><strong>CKODEX Labs · OACP v1.1.0</strong><br>Documentation only. No public software release or license grant.</div>
+<nav aria-label="Further reading"><a href="spec.html#ascp">ASCP</a><a href="spec.html#vectors">Worked cases</a><a href="manifest.txt">Manifest</a></nav></footer>
+</div></body></html>

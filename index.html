@@ -4,87 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Open Agent Continuity Protocol: exact work handoffs without inherited execution authority.">
-<title>OACP | Hand off work, not authority</title>
+<title>OACP v1.1.0 | Overview</title>
 <link rel="icon" type="image/svg+xml" href="assets/ds3/mark-a2-favicon.svg">
 <link rel="stylesheet" href="assets/ds3/styles.css">
 <link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/ds3/dotbg.js"></script>
 <script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/spec.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="OACP reading guide">
 </head>
 <body>
-<a class="site-skip" href="#main">Skip to content</a>
-<div class="ck-shell ck-shell--document site-shell">
-<header class="ck-shell__header site-header">
-  <a class="wordmark site-target" href="./">CKODEX / OACP</a>
-  <nav class="site-nav" aria-label="Documentation">
-    <a class="site-target" href="#walkthrough">Walkthrough</a>
-    <a class="site-target" href="spec.html">Specification</a>
-    <a class="site-target" href="#records">Records</a>
-    <a class="site-target" href="#implement">Implement</a>
-    <a class="site-target" href="#rollout">Rollout</a>
-  </nav>
-  <label class="theme-label" for="theme">Theme</label>
-  <select id="theme" class="site-target"><option value="ledger">Ledger</option><option value="vault">Vault</option><option value="hc">High contrast</option></select>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ck-shell ck-shell--document">
+<header class="ck-shell__header mast">
+<a class="ck-masthead" href="index.html"><img src="assets/ds3/mark-a2-favicon.svg" alt="" width="24" height="24"><span class="ck-masthead__brand">CKODEX</span><span class="ck-masthead__crumb">/ OACP</span></a>
+<nav aria-label="Documentation"><a href="index.html" aria-current="page">Overview</a><a href="spec.html">Specification</a><a href="wire.html">Wire Reference</a></nav>
+<select id="theme" aria-label="Theme"><option value="ledger">Ledger</option><option value="vault">Vault</option><option value="hc">High contrast</option></select>
 </header>
-<main class="ck-shell__main site-main" id="main" tabindex="-1">
-<section class="intro ck-measure" aria-labelledby="title">
-  <p class="site-kicker">Open Agent Continuity Protocol</p>
-  <h1 id="title">Hand off work, not authority.</h1>
-  <p class="lede">A coding agent hands off a documentation change at one Git revision. The receiver can accept the work as data. Publishing still requires its own authorization.</p>
-  <p class="site-scope"><strong>Specification v1.1.</strong> Read the <a href="spec.html">base contract and optional signed profile</a>. No reference implementation has been designated.</p>
+<main class="ck-shell__main site-main index" id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<p class="label">Open Agent Continuity Protocol</p>
+<h1 id="title">Hand off work, not authority.</h1>
+<p class="lede">An agent can accept another agent’s work and evidence. It still needs its own permission to act.</p>
+<a class="ck-btn ck-btn--primary" href="spec.html">Read the v1.1.0 specification</a>
 </section>
-<section id="walkthrough" aria-labelledby="walkthrough-title">
-  <h2 id="walkthrough-title">A receiving path, worked end to end</h2>
-  <p>Illustrative outcomes, not a wire example or a live test.</p>
-  <ol class="walk-steps">
-    <li><h3>Verify the offer</h3><p>Check the signature and binding to the intended receiver, the exact Git revision, and the expiry. A wrong recipient, changed revision, or expired offer must not be accepted as valid.</p></li>
-    <li><h3>Record the decision</h3><p>For the valid offer in this example, record <strong>Accepted as data</strong>. The receiver may also defer, reject, or quarantine an offer. None of these outcomes grants permission to publish.</p></li>
-    <li><h3>Deny the unapproved publish</h3><p>The receiver has adopted the data, but there is no current authorization for this publish operation. Refuse it before any write. A valid signature does not change that result.</p></li>
-    <li><h3>Replay without repeating work</h3><p>Redeliver the same offer and return the original recorded decision. Separately, if an authorized effect was already recorded, return its recorded result rather than reissuing it. If the effect’s outcome is unknown, reconcile it before any retry.</p></li>
-  </ol>
-</section>
-<section id="records" aria-labelledby="record-title">
-  <h2 id="record-title">Capsule, offer, decision.</h2>
-  <figure class="ck-quiet figure relation">
-    <ol class="record-chain" aria-label="Relations between the three records">
-      <li><strong>Capsule</strong><span>Describes the work and its evidence obligations.</span></li>
-      <li><strong>Offer</strong><span>Binds that exact signed capsule to a receiver and expiry.</span></li>
-      <li><strong>Decision</strong><span>Records what the receiver did with that offer.</span></li>
-    </ol>
-    <figcaption>These relations describe a data handoff, not an authorization path.</figcaption>
-  </figure>
-  <dl class="records">
-    <div><dt>Continuation capsule</dt><dd>Identifies the work, its intent, the exact subject revision, evidence obligations, and disclosure limits.</dd></div>
-    <div><dt>Handoff offer</dt><dd>Binds one exact signed capsule to the intended receiver and expiry. Duplicate deliveries are scoped to authenticated parties and the same offer.</dd></div>
-    <div><dt>Handoff decision</dt><dd>Records whether the receiver accepted the data, deferred, rejected, or quarantined it. Acceptance is not a destination grant.</dd></div>
-  </dl>
-</section>
-<section id="implement" aria-labelledby="implement-title">
-  <h2 id="implement-title">Implementation boundaries</h2>
-  <dl class="records">
-    <div><dt>Journal</dt><dd>Durable records of receiver decisions and effect claims. Reconnecting is not permission to repeat a claim.</dd></div>
-    <div><dt>Reconciliation</dt><dd>A check of the destination’s current state and trust evidence before relying on authority for an effect.</dd></div>
-    <div><dt>Effect authorization</dt><dd>A separate, current grant for a specific operation at a specific destination. The capsule, offer, and adoption decision are not that grant.</dd></div>
-  </dl>
-  <p>The <a href="wire.html">wire dictionary</a> gives the exact field numbers and issue codes. Check the <a href="spec.html#vectors">worked cases</a> for expected outcomes.</p>
-</section>
-<section id="rollout" aria-labelledby="rollout-title">
-  <h2 id="rollout-title">Upgrade readers before writers.</h2>
-  <p><strong>Do not remove trust fields from signed content</strong> to make an older reader accept it.</p>
-  <ul>
-    <li>Verify every active, standby, replay, or recovery reader that can receive the new records before enabling writes.</li>
-    <li>If a reader is unknown or incompatible, hold activation and keep journals separate.</li>
-    <li>Pause new effects and reconcile uncertain outcomes against the actual destination. Never restore a snapshot and blindly resend its effects.</li>
-  </ul>
-</section>
-</main>
-<aside class="ck-shell__margin evidence" aria-labelledby="evidence-title">
-  <h2 id="evidence-title">Evidence margin</h2>
-  <section class="evidence-entry"><p class="site-kicker">Documentation</p><h3>Specification v1.1</h3><p>The base and preview have distinct wire identities. <a href="manifest.txt">Check the document digests</a>.</p></section>
-  <section class="evidence-entry"><p class="site-kicker">Scope of checks</p><h3>Isolated fixture</h3><p>Qualification checked decision preservation, duplicate-effect prevention, historical grant rejection, and strict-reader behavior.</p></section>
-  <section class="evidence-entry"><p class="site-kicker">Not established</p><h3>Production behavior</h3><p>Live A2A, multi-writer journals, production trust distribution, and rollback were not qualified by the fixture.</p></section>
-  <a class="ck-btn ck-btn--quiet site-target" href="https://github.com/ckodex-labs/ckx-oacp-docs">Documentation repository</a>
-</aside>
-<footer class="ck-shell__footer site-footer"><p>CKODEX Labs · Open Agent Continuity Protocol</p><p>Documentation only. No public software release or license grant.</p></footer>
-</div>
-</body>
-</html>
+<section id="records"><h2 id="record-title">Four records of a handoff</h2>
+<ol class="primitives"><li><div><a class="target" href="wire.html#v3alpha1-ContinuationCapsule">Capsule</a><code>ContinuationCapsule</code></div><p>Defines the work, the exact revision and the evidence still needed.</p></li>
+<li><div><a class="target" href="wire.html#v3alpha1-HandoffOffer">Offer</a><code>HandoffOffer</code></div><p>Binds the signed capsule to one receiver, a purpose and an expiry.</p></li>
+<li><div><a class="target" href="wire.html#v3alpha1-HandoffDecision">Decision</a><code>HandoffDecision</code></div><p>Records whether the receiver accepts the data, defers, rejects or quarantines it.</p></li>
+<li><div><a class="target" href="wire.html#v3alpha1-ContinuationReceipt">Receipt</a><code>ContinuationReceipt</code></div><p>Provides evidence of an event, such as reconciliation. It grants no permission to act.</p></li>
+</ol></section>
+<section id="flow"><p class="label">Illustration · OACP v1.1.0</p><h2>Where permission comes from</h2>
+<figure><div class="canvas"><div class="paper" aria-hidden="true"></div><svg viewBox="0 0 288 432" role="img" aria-label="01 · SOURCE"><title>01 · SOURCE</title><desc>The source approves disclosure. The signed offer and exact signed capsule cross to the receiver as data only. No authority transfers.</desc><text x="144" y="26" class="band">01 · SOURCE</text><g class="node"><rect x="16" y="40" width="256" height="58"/><text x="144.0" y="63" class="name">Disclosure approval</text><text x="144.0" y="84" class="">Scope and purpose</text></g><path class="flow" transform="translate(144 102)" d="M-2 0V16 M2 0V16"/><g class="node"><rect x="16" y="122" width="256" height="58"/><text x="144.0" y="145" class="name">Signed capsule</text><text x="144.0" y="166" class="">Exact revision and evidence</text></g><path class="flow" transform="translate(144 184)" d="M-2 0V16 M2 0V16"/><g class="node"><rect x="16" y="204" width="256" height="58"/><text x="144.0" y="227" class="name">Signed offer</text><text x="144.0" y="248" class="">Bind capsule, receiver and expiry</text></g><path class="flow" transform="translate(34 266)" d="M-2 0V78 M2 0V78"/><text x="161" y="286" class="">Signed offer + exact capsule</text><path stroke-dasharray="4 4" d="M12 301H26 M42 301H276"/><text x="161" y="322" class="band">RECEIVER · DATA ONLY</text><g class="node"><rect x="16" y="348" width="256" height="58"/><text x="144.0" y="371" class="name">Receiver decision</text><text x="144.0" y="392" class="">Accept as data in this example</text></g></svg><svg viewBox="0 0 288 432" role="img" aria-label="02 · DESTINATION EFFECT"><title>02 · DESTINATION EFFECT</title><desc>Only independent authority and current checks can permit the operation.</desc><text x="144" y="26" class="band">02 · DESTINATION EFFECT</text><g class="node"><rect x="16" y="44" width="256" height="58"/><text x="144.0" y="67" class="name">Destination checks</text><text x="144.0" y="88" class="">Reconcile the exact subject</text></g><path class="flow" transform="translate(144 106)" d="M-2 0V32 M2 0V32"/><g class="node"><rect x="16" y="142" width="256" height="58"/><text x="144.0" y="165" class="name">Separate admission</text><text x="144.0" y="186" class="">Check current scope and actor</text></g><path class="go" transform="translate(144 204)" d="M0 0V17 M-5 20l5 6 5-6 M-5 26l5 6 5-6"/><g class="node"><rect x="16" y="240" width="256" height="58"/><text x="144.0" y="263" class="name">Target effect</text><text x="144.0" y="284" class="">Enforce scope at commit</text></g><path class="flow" transform="translate(144 302)" d="M-2 0V32 M2 0V32"/><g class="node"><rect x="16" y="338" width="256" height="58"/><text x="144.0" y="361" class="name">ContinuationReceipt</text><text x="144.0" y="382" class="">Cite evidence of the effect</text></g></svg></div>
+<figcaption><div class="legend"><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="flow" transform="translate(11 2)" d="M-2 0V24 M2 0V24"/></svg>Record link</span><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="go" transform="translate(11 2)" d="M0 0V9 M-5 12l5 6 5-6 M-5 18l5 6 5-6"/></svg>Checks passed</span><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="stop" transform="translate(11 2)" d="M0 0V10 M-5 14l10 10 M5 14l-10 10"/></svg>Stop</span></div>The source approves disclosure. The offer carries a reference to the signed capsule across the boundary. Even after acceptance, the destination must reconcile and obtain its own admission. A receipt can record evidence of an operation. It cannot authorize one.</figcaption></figure>
+<a class="target" href="spec.html#effects">Read the effect rules</a></section><section id="walkthrough" ><p class="label">Worked case</p><h2 id="walkthrough-title">A documentation change arrives</h2>
+<p>An agent offers a change at a fixed Git revision. The receiver checks the signature, recipient, revision and expiry, then records <strong>Accepted as data</strong>.</p>
+<p id="implement"><strong id="implement-title">Can the receiver publish?</strong> No. The destination has issued no grant for that operation. The receiver refuses the write.</p>
+<p>When the offer arrives again, the receiver returns its original decision. For an earlier authorized operation, it uses the recorded result or reconciles an uncertain outcome before any retry.</p>
+<nav class="jump" aria-label="Related rules"><a href="#state">Replay diagram</a><a href="spec.html#vectors">More cases</a><a href="wire.html">Wire Reference</a></nav></section>
+<section id="state"><p class="label">Illustration · OACP v1.1.0</p><h2>What happens on replay?</h2>
+<figure><div class="canvas"><div class="paper" aria-hidden="true"></div><svg viewBox="0 0 288 432" role="img" aria-label="01 · DELIVERY"><title>01 · DELIVERY</title><desc>Identical replay returns the prior decision without new work. A reused key with a different digest stops as a conflict. A fresh offer gets one disposition.</desc><text x="144" y="26" class="band">01 · DELIVERY</text><g class="node"><rect x="16" y="44" width="256" height="58"/><text x="144.0" y="67" class="name">Authenticated offer</text><text x="144.0" y="88" class="">Compare replay keys and digest</text></g><path class="branch" d="M151 106v12 M151 118H65q-12 0 -12 12 M151 118h79q12 0 12 12 M151 118v12"/><path class="flow" transform="translate(53 130)" d="M-2 0V20 M2 0V20"/><path class="flow" transform="translate(151 130)" d="M-2 0V20 M2 0V20"/><path class="flow" transform="translate(242 130)" d="M-2 0V20 M2 0V20"/><g class="node"><rect x="8" y="154" width="90" height="58"/><text x="53.0" y="177" class="name">Same key</text><text x="53.0" y="198" class="">Identical</text></g><g class="node"><rect x="103" y="154" width="96" height="58"/><text x="151.0" y="177" class="name">Same key</text><text x="151.0" y="198" class="">New digest</text></g><g class="node"><rect x="204" y="154" width="76" height="58"/><text x="242.0" y="177" class="name">Fresh</text><text x="242.0" y="198" class="">Offer</text></g><path class="flow" transform="translate(53 216)" d="M-2 0V24 M2 0V24"/><path class="stop" transform="translate(151 216)" d="M0 0V10 M-5 14l10 10 M5 14l-10 10"/><path class="flow" transform="translate(242 216)" d="M-2 0V72 M2 0V72"/><text x="53" y="257" class="">Return prior</text><text x="53" y="274" class="">decision</text><text x="151" y="257" class="">Conflict</text><text x="151" y="274" class="">Stop</text><g class="node"><rect x="16" y="292" width="256" height="122"/><text x="144" y="312" class="band">ONE DISPOSITION</text><text x="144" y="335" class="">Accepted as data</text><text x="144" y="357" class="">Deferred · fresh offer to revisit</text><text x="144" y="379" class="">Rejected</text><text x="144" y="401" class="">Quarantined</text></g></svg><svg viewBox="0 0 288 432" role="img" aria-label="02 · EFFECT"><title>02 · EFFECT</title><desc>Without current admission stop. An unknown result requires reconciliation.</desc><text x="144" y="26" class="band">02 · EFFECT</text><g class="node"><rect x="16" y="44" width="256" height="58"/><text x="144.0" y="67" class="name">Accepted as data</text><text x="144.0" y="88" class="">Reconcile and check admission</text></g><path class="branch" d="M144 106v12 M144 118H89q-12 0 -12 12 M144 118h55q12 0 12 12"/><path class="stop" transform="translate(77 130)" d="M0 0V6 M-5 10l10 10 M5 10l-10 10"/><path class="go" transform="translate(211 130)" d="M0 0V5 M-5 8l5 6 5-6 M-5 14l5 6 5-6"/><g class="node"><rect x="14" y="154" width="126" height="58"/><text x="77.0" y="177" class="name">No grant</text><text x="77.0" y="198" class="">No effect</text></g><g class="node"><rect x="148" y="154" width="126" height="58"/><text x="211.0" y="177" class="name">Checks pass</text><text x="211.0" y="198" class="">Guard at target</text></g><path class="branch" d="M211 216v9q0 12 -12 12h-43q-12 0 -12 12v8"/><text x="80" y="237" class="">After attempt</text><path class="branch" d="M144 257v12 M144 269H89q-12 0 -12 12 M144 269h55q12 0 12 12"/><path class="flow" transform="translate(77 281)" d="M-2 0V20 M2 0V20"/><path class="flow" transform="translate(211 281)" d="M-2 0V20 M2 0V20"/><g class="node"><rect x="14" y="305" width="126" height="58"/><text x="77.0" y="328" class="name">Committed</text><text x="77.0" y="349" class="">Use result</text></g><g class="node"><rect x="148" y="305" width="126" height="58"/><text x="211.0" y="328" class="name">IN_DOUBT</text><text x="211.0" y="349" class="">Reconcile</text></g><path class="stop" transform="translate(211 367)" d="M0 0V11 M-5 15l10 10 M5 15l-10 10"/><text x="211" y="411" class="">No blind retry</text></svg></div>
+<figcaption><div class="legend"><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="flow" transform="translate(11 2)" d="M-2 0V24 M2 0V24"/></svg>Record link</span><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="go" transform="translate(11 2)" d="M0 0V9 M-5 12l5 6 5-6 M-5 18l5 6 5-6"/></svg>Checks passed</span><span><svg aria-hidden="true" viewBox="0 0 22 28"><path class="stop" transform="translate(11 2)" d="M0 0V10 M-5 14l10 10 M5 14l-10 10"/></svg>Stop</span></div>An identical offer returns its original decision. A different digest under the same replay key is a conflict. Reconsidering a deferral requires a fresh offer. Only an accepted decision can lead to an admission check. Recover a committed result once known. If it is unknown, reconcile before any retry.</figcaption></figure>
+<a class="target" href="spec.html#delivery">Read the replay rules</a></section><section id="rollout" ><h2 id="rollout-title">Upgrade readers before writers</h2>
+<p>Check active, standby, replay and recovery readers before enabling new records. If any reader is incompatible or unknown, hold activation and keep journals separate. Preserve signed fields and reconcile uncertain effects at the destination before resuming.</p></section></main>
+<aside class="ck-shell__margin" aria-labelledby="evidence-title"><div class="ledger">
+<h2 class="label" id="evidence-title">Evidence margin</h2>
+<dl><dt>Protocol revision</dt><dd>OACP v1.1.0 · Stable</dd>
+<dt>Publication scope</dt><dd>Specification and wire reference<br>Public edition<br><a class="target" href="llms.txt">Plain text for AI</a></dd>
+<dt>Document integrity</dt><dd>SHA-384 digests cover the pages and their local assets. They verify file integrity against the manifest.</dd></dl>
+<a class="target" href="manifest.txt">View digest manifest</a>
+<dl><dt>Limits</dt><dd>The protocol defines handoff rules. It does not designate a reference implementation.</dd></dl></div></aside>
+<footer class="ck-shell__footer"><div><strong>CKODEX Labs · OACP v1.1.0</strong><br>Documentation only. No public software release or license grant.</div>
+<nav aria-label="Further reading"><a href="spec.html#ascp">ASCP</a><a href="spec.html#vectors">Worked cases</a><a href="manifest.txt">Manifest</a></nav></footer>
+</div></body></html>

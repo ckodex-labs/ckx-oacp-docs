@@ -6,3 +6,8 @@
 .site-main section[id] { scroll-margin-top: 6rem }
 .site-main dt { font-weight: 600; margin-top: 1rem }
 .site-main dd { margin-inline-start: 0 }
+.site-main table:has(th:nth-child(3)) th:first-child{white-space:nowrap;min-width:3ch}
+.site-main table:has(th:nth-child(3)) th:nth-child(2){width:43%}
+.site-main th:first-child{white-space:nowrap}
+.site-main th,.site-main td{word-break:normal}
+@media(max-width:480px){.site-main td,.site-main th{padding:10px 4px}}

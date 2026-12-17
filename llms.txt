@@ -1,0 +1,30 @@
+# Open Agent Continuity Protocol (OACP) v1.1.0
+
+> Stable minor release. Governed continuity preserves work across agents. Accepting data grants no execution authority. No reference implementation is designated.
+
+HTML is canonical. The Markdown files are derived, non-normative UTF-8 reading copies. Links are relative to this file. No JavaScript or cookies are needed.
+
+## Start
+- [Overview](index.html): four records and one worked handoff.
+- [Record roles](index.html#records): capsule, offer, decision and receipt.
+
+## Normative specification
+- [Specification](spec.html): canonical processing rules.
+- [Specification in Markdown](spec.md): complete text, worked cases and diagram summaries.
+- [Governed continuity](spec.html#signed): oacp.v3alpha1 and its signed media types are frozen legacy wire identifiers. Sovereign policy must reject this binding.
+- [Delivery and replay](spec.html#delivery): conflicts, dispositions and replay.
+- [Receipts and effects](spec.html#effects): independent admission and recovery.
+- [ASCP and adapters](spec.html#ascp): CKX-ASC-001 and interoperability limits.
+
+## Wire reference
+- [Wire reference](wire.html): canonical tables for the v1 base and governed continuity.
+- [Wire reference in Markdown](wire.md): all messages, enumerations and service methods.
+- [Issue codes](wire.html#v3alpha1-IssueCode): exact symbols and numbers.
+
+## Worked cases
+- [Worked cases](spec.html#vectors): semantic examples.
+- [Disclosure and authority](index.html#flow): illustrated handoff.
+- [Replay and conflict](index.html#state): illustrated receiver decisions.
+- [SHA-384 manifest](manifest.txt): byte counts and digests for the documentation and assets.
+
+Documentation only. No public software release or license grant.
