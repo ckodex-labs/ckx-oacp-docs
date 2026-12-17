@@ -11,7 +11,7 @@ HTML is canonical. The Markdown files are derived, non-normative UTF-8 reading c
 ## Normative specification
 - [Specification](spec.html): canonical processing rules.
 - [Specification in Markdown](spec.md): complete text, worked cases and diagram summaries.
-- [Governed continuity](spec.html#signed): oacp.v3alpha1 and its signed media types are frozen legacy wire identifiers. Sovereign policy must reject this binding.
+- [Governed continuity](spec.html#signed): oacp.v1_1 for new records. SHA-384 and ML-DSA-87 only. Historical verification cannot grant current authority.
 - [Delivery and replay](spec.html#delivery): conflicts, dispositions and replay.
 - [Receipts and effects](spec.html#effects): independent admission and recovery.
 - [ASCP and adapters](spec.html#ascp): CKX-ASC-001 and interoperability limits.
@@ -19,10 +19,15 @@ HTML is canonical. The Markdown files are derived, non-normative UTF-8 reading c
 ## Wire reference
 - [Wire reference](wire.html): canonical tables for the v1 base and governed continuity.
 - [Wire reference in Markdown](wire.md): all messages, enumerations and service methods.
-- [Issue codes](wire.html#v3alpha1-IssueCode): exact symbols and numbers.
+- [Issue codes](wire.html#v1_1-IssueCode): exact symbols and numbers.
+
+- [Stable schema](oacp/v1_1/continuity.proto)
+- [Historical dictionary](wire.html#v3alpha1): historical verification only.
 
 ## Worked cases
+- [Synthetic decision](decision-vector.json): signature only, no adoption.
 - [Worked cases](spec.html#vectors): semantic examples.
+- [Fresh v1.1 offer, same protected effect](spec.html#cross-version-effect): reconcile without redispatch.
 - [Disclosure and authority](index.html#flow): illustrated handoff.
 - [Replay and conflict](index.html#state): illustrated receiver decisions.
 - [SHA-384 manifest](manifest.txt): byte counts and digests for the documentation and assets.

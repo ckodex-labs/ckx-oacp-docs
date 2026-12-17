@@ -20,29 +20,39 @@ The broker’s decision is local. This base schema supplies no portable signatur
 
 ## [Governed continuity](spec.html#signed)
 
-OACP v1.1.0 defines four independently signed records. The [oacp.v3alpha1](wire.html#v3alpha1) package name and the following media types are frozen legacy wire identifiers. Each media type is also the DSSE payload type. Preserve the original signed bytes. Do not rename, reinterpret or re-sign a record to change its version.
+Use [oacp.v1_1](wire.html#v1_1) for every new governed record. Each record has its own signature. Its exact media type below also serves as its DSSE payload type. Match case and punctuation byte for byte, without parameters.
 
-[ContinuationCapsule](wire.html#v3alpha1-ContinuationCapsule)
+[ContinuationCapsule](wire.html#v1_1-ContinuationCapsule)
 
-`application/vnd.ckodex.oacp.v3alpha1.capsule+json`
+`application/vnd.ckodex.oacp.v1.1.capsule+json`
 
-[HandoffOffer](wire.html#v3alpha1-HandoffOffer)
+[HandoffOffer](wire.html#v1_1-HandoffOffer)
 
-`application/vnd.ckodex.oacp.v3alpha1.offer+json`
+`application/vnd.ckodex.oacp.v1.1.offer+json`
 
-[HandoffDecision](wire.html#v3alpha1-HandoffDecision)
+[HandoffDecision](wire.html#v1_1-HandoffDecision)
 
-`application/vnd.ckodex.oacp.v3alpha1.decision+json`
+`application/vnd.ckodex.oacp.v1.1.decision+json`
 
-[ContinuationReceipt](wire.html#v3alpha1-ContinuationReceipt)
+[ContinuationReceipt](wire.html#v1_1-ContinuationReceipt)
 
-`application/vnd.ckodex.oacp.v3alpha1.receipt+json`
+`application/vnd.ckodex.oacp.v1.1.receipt+json`
 
-**Sovereign compatibility limit.** The frozen binding’s sole defined nonzero digest value is `DIGEST_ALGORITHM_SHA256`. This identifies a 32-byte digest in the existing contract. Sovereign policy must reject this binding. Sovereign exchange requires a separately specified and approved wire binding. This release claims no interoperability with a sovereign binding or adapter profile. Do not reinterpret that value as SHA-384, downgrade policy or infer an approved replacement from the digest of this publication.
+**Content identity.** Every Digest, including nested references and the disclosure projection, requires `DIGEST_ALGORITHM_SHA384` (2) and exactly 48 raw SHA-384 bytes over the complete identified octets. Reject zero, reserved value 1, other algorithms and wrong lengths. Match the media type, digest and unsigned byte count before use. Git object IDs retain their repository format and never substitute for a protocol digest.
 
 Apply local size and depth bounds before parsing. The signed payload is strict ProtoJSON canonicalized under RFC 8785. Use lower camel case fields, symbolic enums, decimal strings for 64-bit integers, standard padded Base64 for bytes and UTC timestamps with zero, three, six or nine fractional digits, removing redundant trailing groups of three zeros. Include present message and optional fields. Omit absent fields, empty lists and implicit scalar defaults. Keep array order. Reject nulls, duplicates, unknown fields or enum values, alternate names and noncanonical bytes. Binary protobuf serialization is not the signed representation.
 
-For [SignedRecordReference](wire.html#v3alpha1-SignedRecordReference), verify each object’s recognized media type, present byte count and digest over its exact bytes. The payload and `application/vnd.dsse.envelope.v1+json` envelope have separate identities. A locator is only a retrieval hint. Any detached payload must equal the enclosed bytes. Verify the DSSE signature over the typed payload using configured trust and permitted algorithms. Bind the signer to the declared principal and role. A key ID or transport identity alone is insufficient. Unknown trust or profile and inadequate freshness block use.
+For [SignedRecordReference](wire.html#v1_1-SignedRecordReference), verify each object’s recognized media type, present byte count and digest over its exact bytes. The payload and `application/vnd.dsse.envelope.v1+json` envelope have separate identities. A locator is only a retrieval hint. Any detached payload must equal the enclosed bytes. Verify the DSSE signature over the typed payload using configured trust and permitted algorithms. Bind the signer to the declared principal and role. A key ID or transport identity alone is insufficient. Unknown trust or profile and inadequate freshness block use.
+
+**Signature input.** Let T be the ASCII payload type and P the canonical UTF-8 payload without BOM or trailing newline. Sign `DSSEv1 SP len(T) SP T SP len(P) SP P`, concatenating the literal ASCII DSSEv1, each SP as one byte 0x20, lengths as unsigned ASCII decimal byte counts without leading zeros, and T and P unchanged. Use pure ML-DSA-87 (FIPS 204, Algorithms 2 and 3) over that entire input with the exact ASCII context `urn:ckodex:oacp:sovereign:continuity:dsse:v1.1`. No prehash, empty context or alternate suite is allowed. Use the FIPS 204 encoded public key (2592 bytes) and signature (4627 bytes).
+
+**Envelope.** Encode an RFC 8785 canonical UTF-8 JSON object with exactly `payloadType` (T), `payload` (Base64 of P) and `signatures` (an array of exactly one object containing `sig` and optionally `keyid`). Use standard padded Base64 without whitespace for the raw signature and payload, requiring exact re-encoding. A supplied key ID must be a nonempty string and is an untrusted lookup hint. Reject duplicate or extra members, malformed or noncanonical bytes, absent signatures and ambiguous signer identity. Verify against an independently trusted key for the declared role. Match the authenticated trust domain and principal ID to the capsule source, offer sender, decision receiver or receipt issuer respectively. Require authorization for that record and event type. For an [encoding test vector](decision-vector.json), decode the Base64 envelope, public key and signing input (pae). The synthetic decision verifies only at the signature layer. The referenced bytes are the ASCII words offer and capsule. Neither is a valid record, so adoption must stop.
+
+**Binding isolation.** Pin the binding before parsing. Require the matching operation, package, record type, envelope type, signature context and recursively consistent record references. Resolve referenced payloads to their verified signed records. Reject mixed identities, unsigned records and any downgrade. No probing another decoder, automatic translation, relabeling or re-signing is allowed. Identical field numbers do not establish compatibility.
+
+**Historical verification only.** The [historical dictionary](wire.html#v3alpha1) preserves original identifiers. Preserve the entire original payload, envelope, signature and supporting evidence byte for byte. Only a separate, explicitly authorized historical policy may verify the original binding against trusted archival keys, policy and time evidence, including its original 32-byte SHA-256 references. If prohibited or unverifiable, retain opaque evidence without asserting validity. Never accept that binding in current sovereign processing. Historical records cannot issue or support new offers, admission, activation, retry, renewal or regrant. Start any new work independently with fresh identities, current assessments and new approvals.
+
+**Authority checks.** Verify each external reference against the responsible domain’s authenticated record and trusted issuer for the exact role, purpose, subject and validity interval. Use current policy, freshness, epoch and revocation checks before reliance. A historical appraisal cannot establish present release, admission or closure. External formats and trust anchors are provisioned separately. Stop the dependent operation when no approved verifier or current backing decision is available. A record signature alone grants no rights.
 
 ## [Source and disclosure](spec.html#source)
 
@@ -54,17 +64,19 @@ For Git, bind repository identity and full commit and tree object IDs. Git ident
 
 Only narrow scope on known subjects. Match repository-relative segments case-sensitively with slash separators. Reject absolute paths, backslashes, empty segments, dot and parent segments. A literal matches itself, `*` one segment and terminal `**` zero or more. Reject other wildcards. Denials prevail and an empty allow list permits nothing. Enforce containment at the resource, including symbolic links.
 
-Minimize before disclosure. Omit `disclosureProjectionDigest` and `disclosure.releaseDecision` from the canonical capsule for the projection digest. The release authority binds that digest, `application/vnd.ckodex.oacp.v3alpha1.disclosure-projection+json`, source, destination domain, purpose and permitted handling. Include both omitted values in the final signed capsule. Recompute the projection and check the applicable release. Exclude transcripts, private model state, system instructions, secrets and capability tokens. Treat text as untrusted and apply local retrieval, disclosure and retention controls.
+Minimize before disclosure. Omit `disclosureProjectionDigest` and `disclosure.releaseDecision` from the canonical capsule for the projection digest. The release authority binds that digest, `application/vnd.ckodex.oacp.v1.1.disclosure-projection+json`, source, destination domain, purpose and permitted handling. Include both omitted values in the final signed capsule. Recompute the projection and check the applicable release. Exclude transcripts, private model state, system instructions, secrets and capability tokens. Treat text as untrusted and apply local retrieval, disclosure and retention controls.
 
 ## [Delivery, errors and replay](spec.html#delivery)
 
-The frozen binding’s optional transport service [oacp.v3alpha1.ContinuityService](wire.html#v3alpha1-ContinuityService) provides read-only `Inspect` for permitted issues and fidelity, `Offer` for delivery and disposition, and `Report` for idempotent receipt recording and return of payload identity. Offline delivery retains the same checks with provisioned trust and local freshness rules.
+The optional v1.1 transport service [oacp.v1_1.ContinuityService](wire.html#v1_1-ContinuityService) provides read-only `Inspect` for permitted issues and fidelity, `Offer` for delivery and disposition, and `Report` for idempotent receipt recording and return of payload identity. Offline delivery retains the same checks with provisioned trust and local freshness rules.
+
+For gRPC use unary binary protobuf calls under `/oacp.v1_1.ContinuityService/` followed by the exact method name. Require the signed capsule, offer or receipt reference respectively. Inspect must not adopt or execute. Offer returns the signed decision reference only after persisting its disposition. Report returns the verified receipt payload reference, never the envelope identity. Reject missing inputs and unsupported bindings before state changes. Do not route failures to a historical method.
 
 1. Require the capsule source as authenticated sender. Match its exact signed capsule reference, intended receiver, release domain and purpose. Require a unique offer ID, idempotency key and at least 16 random nonce bytes. Keep the issue-to-expiry interval inside the capsule interval. Enforce local clock and freshness rules. An empty requested-effect list permits only adoption and reconciliation.
 2. Scope replay to authenticated sender and destination. Bind offer ID, idempotency key and nonce individually to the verified offer payload digest for the replay window. Persist one initial disposition. Return that decision for an identical replay without adopting twice or starting work. A different digest under any reused key is a replay conflict. Reconsider deferral with a fresh offer. History survives expiry without renewing authority.
 3. The intended receiver binds its identity, decision ID, time and disposition to both exact payloads. Choose accepted as data, deferred, rejected or quarantined. All non-accepting decisions require a machine-readable issue. Reject or quarantine untrusted input under local policy. Retain only permitted diagnostics.
 
-Use the [issue catalog](wire.html#v3alpha1-IssueCode) to distinguish invalid records, unsupported profiles, identity and disclosure failures, expiry, revocation, stale trust, replay conflicts, fidelity loss, subject and evidence problems, policy changes, admission, ownership and lineage problems. A diagnostic does not grant permission. No transport status mapping is implied.
+Use the [issue catalog](wire.html#v1_1-IssueCode) to distinguish invalid records, unsupported profiles, identity and disclosure failures, expiry, revocation, stale trust, replay conflicts, fidelity loss, subject and evidence problems, policy changes, admission, ownership and lineage problems. A diagnostic does not grant permission. No transport status mapping is implied.
 
 ## [Receipts and effects](spec.html#effects)
 
@@ -129,6 +141,10 @@ Use the durable result if known. Otherwise hold for reconciliation. Neither path
 7 · Completion claimed with unavailable evidence
 
 Keep the obligation open. An executor report cannot establish accepted closure.
+
+8 · Fresh v1.1 offer, same protected effect
+
+A fresh v1.1 offer requests publication of a revision mentioned in legacy history. If independent destination evidence confirms that the same protected logical effect already committed, return the recorded result without dispatching again. If destination evidence is unavailable or inconclusive, or the mapping between effect identities is unproven, stay `IN_DOUBT` and do not retry. Historical signatures grant no authority. Current processing does not depend on them.
 
 ## Illustrations from the [overview](index.html)
 

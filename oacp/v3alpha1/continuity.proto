@@ -1,0 +1,354 @@
+syntax = "proto3";
+package oacp.v3alpha1;
+import "google/protobuf/timestamp.proto";
+message ContentReference {
+  Digest digest = 1;
+  optional uint64 size_bytes = 2;
+  string media_type = 3;
+  optional string locator = 4;
+}
+message Digest {
+  DigestAlgorithm algorithm = 1;
+  bytes value = 2;
+}
+enum DigestAlgorithm {
+  DIGEST_ALGORITHM_UNSPECIFIED = 0;
+  DIGEST_ALGORITHM_SHA256 = 1;
+}
+message SignedRecordReference {
+  ContentReference payload = 1;
+  ContentReference envelope = 2;
+}
+message PrincipalReference {
+  string trust_domain = 1;
+  string principal_id = 2;
+}
+message PolicyReference {
+  string policy_id = 1;
+  string epoch = 2;
+  ContentReference policy_snapshot = 3;
+}
+message ExternalRecordReference {
+  ContentReference record = 1;
+  PrincipalReference issuer = 2;
+}
+message WorkIdentity {
+  string continuity_id = 1;
+  string work_unit_id = 2;
+  string capsule_id = 3;
+  uint64 revision = 4;
+  repeated ContentReference parents = 5;
+}
+message WorkIntent {
+  string objective = 1;
+  repeated AcceptanceCriterion acceptance_criteria = 2;
+  repeated string constraints = 3;
+  ExternalRecordReference standing_intent = 4;
+}
+message AcceptanceCriterion {
+  string criterion_id = 1;
+  string description = 2;
+  repeated string obligation_ids = 3;
+}
+message SubjectBinding {
+  string subject_id = 1;
+  oneof revision {
+    GitRevision git = 2;
+    ContentReference artifact = 3;
+  }
+}
+message GitRevision {
+  GitObjectFormat object_format = 1;
+  bytes commit_oid = 2;
+  bytes tree_oid = 3;
+  optional string branch_hint = 4;
+}
+enum GitObjectFormat {
+  GIT_OBJECT_FORMAT_UNSPECIFIED = 0;
+  GIT_OBJECT_FORMAT_SHA1 = 1;
+  GIT_OBJECT_FORMAT_SHA256 = 2;
+}
+message DecisionRecord {
+  string decision_id = 1;
+  string summary = 2;
+  ContentReference source = 3;
+}
+message ProgressClaim {
+  string claim_id = 1;
+  string summary = 2;
+  ClaimBasis basis = 3;
+  repeated ExternalRecordReference observations = 4;
+  ExternalRecordReference verifier_result = 5;
+}
+enum ClaimBasis {
+  CLAIM_BASIS_UNSPECIFIED = 0;
+  CLAIM_BASIS_ASSERTED = 1;
+  CLAIM_BASIS_OBSERVED = 2;
+  CLAIM_BASIS_VERIFIED = 3;
+}
+message EvidenceObligation {
+  string obligation_id = 1;
+  string description = 2;
+  string evidence_type = 3;
+  ObligationState state = 4;
+  repeated ExternalRecordReference evidence = 5;
+  ExternalRecordReference assessment = 6;
+}
+enum ObligationState {
+  OBLIGATION_STATE_UNSPECIFIED = 0;
+  OBLIGATION_STATE_OPEN = 1;
+  OBLIGATION_STATE_SUBMITTED = 2;
+  OBLIGATION_STATE_SATISFIED = 3;
+  OBLIGATION_STATE_REOPENED = 4;
+}
+message HandoffRestrictions {
+  repeated string prohibited_effects = 1;
+  repeated string prohibited_resources = 2;
+  repeated string human_approval_required_for = 3;
+  repeated PolicyReference source_policies = 4;
+  repeated ContentReference additional_constraints = 5;
+  repeated WorkspacePathScope workspace_paths = 6;
+}
+message WorkspacePathScope {
+  string subject_id = 1;
+  repeated string allowed_paths = 2;
+  repeated string denied_paths = 3;
+}
+message DisclosureProfile {
+  string classification = 1;
+  string recipient_trust_domain = 2;
+  string purpose = 3;
+  repeated string permitted_localities = 4;
+  google.protobuf.Timestamp retain_until = 5;
+  ExternalRecordReference release_decision = 6;
+  repeated string handling_requirements = 7;
+}
+message FidelityEntry {
+  FidelityAxis axis = 1;
+  FidelityStatus status = 2;
+  string detail = 3;
+}
+enum FidelityAxis {
+  FIDELITY_AXIS_UNSPECIFIED = 0;
+  FIDELITY_AXIS_CONTEXT = 1;
+  FIDELITY_AXIS_SUBJECT = 2;
+  FIDELITY_AXIS_RESTRICTIONS = 3;
+  FIDELITY_AXIS_EVIDENCE = 4;
+  FIDELITY_AXIS_TOOLS = 5;
+  FIDELITY_AXIS_MODALITIES = 6;
+  FIDELITY_AXIS_RUNTIME_STATE = 7;
+}
+enum FidelityStatus {
+  FIDELITY_STATUS_UNSPECIFIED = 0;
+  FIDELITY_STATUS_PRESERVED = 1;
+  FIDELITY_STATUS_PARTIAL = 2;
+  FIDELITY_STATUS_UNAVAILABLE = 3;
+  FIDELITY_STATUS_NOT_APPLICABLE = 4;
+}
+message ContinuationCapsule {
+  WorkIdentity identity = 1;
+  PrincipalReference source = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  WorkIntent intent = 5;
+  repeated SubjectBinding subjects = 6;
+  ContentReference checkpoint = 7;
+  repeated ContentReference artifacts = 8;
+  repeated DecisionRecord decisions = 9;
+  repeated ProgressClaim claims = 10;
+  repeated EvidenceObligation obligations = 11;
+  repeated string unresolved_issues = 12;
+  HandoffRestrictions restrictions = 13;
+  DisclosureProfile disclosure = 14;
+  repeated FidelityEntry fidelity = 15;
+  Digest disclosure_projection_digest = 16;
+}
+message HandoffOffer {
+  string offer_id = 1;
+  string idempotency_key = 2;
+  bytes nonce = 3;
+  PrincipalReference sender = 4;
+  PrincipalReference intended_receiver = 5;
+  SignedRecordReference capsule = 6;
+  string purpose = 7;
+  google.protobuf.Timestamp issued_at = 8;
+  google.protobuf.Timestamp expires_at = 9;
+  repeated string requested_effect_classes = 10;
+}
+enum HandoffDisposition {
+  HANDOFF_DISPOSITION_UNSPECIFIED = 0;
+  HANDOFF_DISPOSITION_ACCEPTED_AS_DATA = 1;
+  HANDOFF_DISPOSITION_DEFERRED = 2;
+  HANDOFF_DISPOSITION_REJECTED = 3;
+  HANDOFF_DISPOSITION_QUARANTINED = 4;
+}
+message HandoffDecision {
+  string decision_id = 1;
+  ContentReference offer = 2;
+  ContentReference capsule = 3;
+  PrincipalReference receiver = 4;
+  HandoffDisposition disposition = 5;
+  google.protobuf.Timestamp decided_at = 6;
+  repeated ContinuityIssue issues = 7;
+}
+message ContinuityIssue {
+  IssueCode code = 1;
+  string affected_id = 2;
+  optional string detail = 3;
+}
+enum IssueCode {
+  ISSUE_CODE_UNSPECIFIED = 0;
+  ISSUE_CODE_UNSUPPORTED_PROFILE = 1;
+  ISSUE_CODE_INVALID_RECORD = 2;
+  ISSUE_CODE_UNTRUSTED_ISSUER = 3;
+  ISSUE_CODE_WRONG_AUDIENCE = 4;
+  ISSUE_CODE_RELEASE_DENIED = 5;
+  ISSUE_CODE_EXPIRED = 6;
+  ISSUE_CODE_REVOKED = 7;
+  ISSUE_CODE_STALE_TRUST = 8;
+  ISSUE_CODE_REPLAY_CONFLICT = 9;
+  ISSUE_CODE_FIDELITY_LOSS = 10;
+  ISSUE_CODE_SUBJECT_MISMATCH = 11;
+  ISSUE_CODE_SUBJECT_UNAVAILABLE = 12;
+  ISSUE_CODE_EVIDENCE_UNAVAILABLE = 13;
+  ISSUE_CODE_POLICY_EPOCH_CHANGED = 14;
+  ISSUE_CODE_ADMISSION_REQUIRED = 15;
+  ISSUE_CODE_OWNERSHIP_IN_DOUBT = 16;
+  ISSUE_CODE_LINEAGE_CONFLICT = 17;
+}
+message SubjectObservation {
+  string subject_id = 1;
+  SubjectBinding observed = 2;
+  SubjectMatch match = 3;
+}
+enum SubjectMatch {
+  SUBJECT_MATCH_UNSPECIFIED = 0;
+  SUBJECT_MATCH_MATCHED = 1;
+  SUBJECT_MATCH_MISMATCHED = 2;
+  SUBJECT_MATCH_UNAVAILABLE = 3;
+}
+message ReconciliationEvent {
+  repeated SubjectObservation subjects = 1;
+  repeated ContinuityIssue issues = 2;
+  repeated string open_obligation_ids = 3;
+  repeated PolicyReference destination_policies = 4;
+  repeated ExternalRecordReference trust_status_records = 5;
+}
+message ActivationEvent {
+  ContentReference reconciliation_receipt = 1;
+  ExternalRecordReference destination_admission = 2;
+  ExternalRecordReference fenced_lease = 3;
+  repeated string effect_classes = 4;
+}
+message ProgressEvent {
+  repeated ProgressClaim claims = 1;
+  repeated EvidenceObligation obligations = 2;
+  ContentReference checkpoint = 3;
+  repeated ExternalRecordReference effect_receipts = 4;
+}
+message RevisionEvent {
+  ContentReference successor_capsule = 1;
+  ExternalRecordReference reconciliation_decision = 2;
+}
+message CompletionReportEvent {
+  repeated string criterion_ids = 1;
+  repeated ExternalRecordReference evidence = 2;
+  repeated string open_obligation_ids = 3;
+}
+message VerificationEvent {
+  ContentReference completion_report = 1;
+  ExternalRecordReference verifier_result = 2;
+  VerificationOutcome outcome = 3;
+}
+enum VerificationOutcome {
+  VERIFICATION_OUTCOME_UNSPECIFIED = 0;
+  VERIFICATION_OUTCOME_VERIFIED = 1;
+  VERIFICATION_OUTCOME_NOT_VERIFIED = 2;
+  VERIFICATION_OUTCOME_INCONCLUSIVE = 3;
+}
+message ClosureEvent {
+  ClosureOutcome outcome = 1;
+  ExternalRecordReference closure_decision = 2;
+  ExternalRecordReference assessment = 3;
+  ContentReference verification_receipt = 4;
+}
+enum ClosureOutcome {
+  CLOSURE_OUTCOME_UNSPECIFIED = 0;
+  CLOSURE_OUTCOME_ACCEPTED = 1;
+  CLOSURE_OUTCOME_ABANDONED = 2;
+  CLOSURE_OUTCOME_SUPERSEDED = 3;
+}
+message InterruptionEvent {
+  InterruptionKind kind = 1;
+  repeated ContinuityIssue issues = 2;
+}
+enum InterruptionKind {
+  INTERRUPTION_KIND_UNSPECIFIED = 0;
+  INTERRUPTION_KIND_INTERRUPTED = 1;
+  INTERRUPTION_KIND_IN_DOUBT = 2;
+  INTERRUPTION_KIND_CONFLICT = 3;
+}
+message ExpiryEvent {
+  google.protobuf.Timestamp deadline = 1;
+}
+message RevocationEvent {
+  RevocationReason reason = 1;
+  oneof target {
+    ContentReference offer = 2;
+    ContentReference capsule = 3;
+    ExternalRecordReference destination_admission = 4;
+  }
+}
+enum RevocationReason {
+  REVOCATION_REASON_UNSPECIFIED = 0;
+  REVOCATION_REASON_WITHDRAWN = 1;
+  REVOCATION_REASON_POLICY_CHANGED = 2;
+  REVOCATION_REASON_TRUST_WITHDRAWN = 3;
+  REVOCATION_REASON_SUPERSEDED = 4;
+}
+message ContinuationReceipt {
+  string receipt_id = 1;
+  string continuity_id = 2;
+  ContentReference offer = 3;
+  ContentReference capsule = 4;
+  ContentReference decision = 5;
+  PrincipalReference issuer = 6;
+  google.protobuf.Timestamp issued_at = 7;
+  repeated ContentReference predecessors = 8;
+  oneof event {
+    ReconciliationEvent reconciliation = 9;
+    ActivationEvent activation = 10;
+    ProgressEvent progress = 11;
+    RevisionEvent revision = 12;
+    CompletionReportEvent completion_report = 13;
+    VerificationEvent verification = 14;
+    ClosureEvent closure = 15;
+    InterruptionEvent interruption = 16;
+    ExpiryEvent expiry = 17;
+    RevocationEvent revocation = 18;
+  }
+}
+message InspectRequest {
+  SignedRecordReference capsule = 1;
+}
+message InspectResponse {
+  repeated ContinuityIssue issues = 1;
+  repeated FidelityEntry fidelity = 2;
+}
+message OfferRequest {
+  SignedRecordReference offer = 1;
+}
+message OfferResponse {
+  SignedRecordReference decision = 1;
+}
+message ReportRequest {
+  SignedRecordReference receipt = 1;
+}
+message ReportResponse {
+  ContentReference recorded_receipt = 1;
+}
+service ContinuityService {
+  rpc Inspect(InspectRequest) returns (InspectResponse);
+  rpc Offer(OfferRequest) returns (OfferResponse);
+  rpc Report(ReportRequest) returns (ReportResponse);
+}

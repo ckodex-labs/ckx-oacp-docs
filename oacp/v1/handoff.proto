@@ -1,0 +1,88 @@
+syntax = "proto3";
+package oacp.v1;
+message HandoffCapsule {
+  string api_version = 1;
+  string kind = 2;
+  CapsuleMetadata metadata = 3;
+  CapsuleOrigin origin = 4;
+  CapsuleIntent intent = 5;
+  CapsuleWorkspace workspace = 6;
+  SecurityProfile security = 7;
+  EvidencePolicy evidence = 8;
+}
+message CapsuleMetadata {
+  string id = 1;
+  string title = 2;
+  string classification = 3;
+  repeated string labels = 4;
+  string protocol_version = 5;
+}
+message CapsuleOrigin {
+  string surface = 1;
+  bool raw_chat_included = 2;
+  string redaction_profile = 3;
+}
+message CapsuleIntent {
+  string mode = 1;
+  string summary = 2;
+  string prompt_ref = 3;
+  string acceptance_ref = 4;
+}
+message CapsuleWorkspace {
+  string scm_provider = 1;
+  string repository = 2;
+  string base_branch = 3;
+  string work_branch = 4;
+  repeated string allowed_paths = 5;
+  repeated string denied_paths = 6;
+}
+message SecurityProfile {
+  uint32 gal = 1;
+  bool secrets_allowed = 2;
+  string network_policy = 3;
+  repeated string require_human_approval_for = 4;
+  repeated string denied_actions = 5;
+}
+message EvidencePolicy {
+  repeated string required = 1;
+  bool signed_receipt_required = 2;
+  bool slsa_required = 3;
+  bool sbom_required = 4;
+  bool ai_bom_required = 5;
+}
+message TargetManifest {
+  string repository = 1;
+  string base_branch = 2;
+  string work_branch = 3;
+  repeated string allowed_paths = 4;
+  repeated string denied_paths = 5;
+}
+message HandoffAuthorization {
+  string actor = 1;
+  string approver = 2;
+  string workspace = 3;
+  string decision = 4;
+  string reason = 5;
+  string approved_at = 6;
+}
+message HandoffReceipt {
+  string id = 1;
+  string capsule_id = 2;
+  string digest = 3;
+  string issued_at = 4;
+  optional string signature = 5;
+}
+message EvaluateCapsuleRequest {
+  HandoffCapsule capsule = 1;
+  TargetManifest target = 2;
+  string actor = 3;
+  string workspace = 4;
+}
+message EvaluateCapsuleResponse {
+  bool authorized = 1;
+  string reason = 2;
+  optional HandoffReceipt receipt = 3;
+}
+service HandoffBrokerService {
+  rpc EvaluateCapsule(EvaluateCapsuleRequest) returns (EvaluateCapsuleResponse);
+}
