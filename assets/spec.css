@@ -1,0 +1,8 @@
+.site-main { overflow-wrap: anywhere }
+.site-main table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-variant-numeric: tabular-nums }
+.site-main th,.site-main td { padding: .55rem .35rem; text-align: left; vertical-align: top; border-bottom: var(--ck-stroke-1) solid var(--ck-hairline-strong) }
+.site-main caption { text-align: left; color: var(--ck-fg-2); margin-block: .4rem }
+.site-main small { color: var(--ck-fg-2) }
+.site-main section[id] { scroll-margin-top: 6rem }
+.site-main dt { font-weight: 600; margin-top: 1rem }
+.site-main dd { margin-inline-start: 0 }

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="ledger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open Agent Continuity Protocol: exact work handoffs without inherited execution authority.">
+<title>OACP | Wire dictionary</title>
+<link rel="icon" type="image/svg+xml" href="assets/ds3/mark-a2-favicon.svg">
+<link rel="stylesheet" href="assets/ds3/styles.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/spec.css">
+</head>
+<body>
+<a class="site-skip" href="#main">Skip to content</a>
+<div class="ck-shell ck-shell--document site-shell">
+<header class="ck-shell__header site-header">
+  <a class="wordmark site-target" href="./">CKODEX / OACP</a>
+  <nav class="site-nav" aria-label="Documentation">
+<a class="site-target" href="index.html#walkthrough">Walkthrough</a>
+<a class="site-target" href="spec.html">Specification</a>
+<a class="site-target" href="wire.html">Wire dictionary</a>
+<a class="site-target" href="spec.html#vectors">Worked cases</a>
+</nav>
+  <label class="theme-label" for="theme">Theme</label>
+  <select id="theme" class="site-target"><option value="ledger">Ledger</option><option value="vault">Vault</option><option value="hc">High contrast</option></select>
+</header>
+<main class="ck-shell__main site-main" id="main" tabindex="-1">
+<section class="intro"><p class="site-kicker">Open Agent Continuity Protocol · v1.1</p><h1>Wire dictionary</h1>
+<p class="lede">Find a field by message and tag, or an issue by number. Read these tables with the <a href="spec.html">processing rules</a>.</p>
+<p>Each name is local to its package unless qualified. Fields follow proto3. The first column is the tag number or enum value. A field shows its schema name and type, any explicit cardinality and its oneof group. Members of a group are mutually exclusive. Signed JSON uses the lower camel case name shown beneath each differing schema name. Enumerations retain exact case. Presence on the wire alone cannot satisfy the processing rules.</p>
+<p><a href="#v1">Base</a> · <a href="#v3alpha1">Signed preview</a> · <a href="#v3alpha1-IssueCode">Issues</a></p></section>
+<section id="v1"><h2>oacp.v1</h2><p>oacp/v1/handoff.proto</p><p><a href="#v1-HandoffCapsule">HandoffCapsule</a> · <a href="#v1-CapsuleMetadata">CapsuleMetadata</a> · <a href="#v1-CapsuleOrigin">CapsuleOrigin</a> · <a href="#v1-CapsuleIntent">CapsuleIntent</a> · <a href="#v1-CapsuleWorkspace">CapsuleWorkspace</a> · <a href="#v1-SecurityProfile">SecurityProfile</a> · <a href="#v1-EvidencePolicy">EvidencePolicy</a> · <a href="#v1-TargetManifest">TargetManifest</a> · <a href="#v1-HandoffAuthorization">HandoffAuthorization</a> · <a href="#v1-HandoffReceipt">HandoffReceipt</a> · <a href="#v1-EvaluateCapsuleRequest">EvaluateCapsuleRequest</a> · <a href="#v1-EvaluateCapsuleResponse">EvaluateCapsuleResponse</a> · <a href="#v1-HandoffBrokerService">HandoffBrokerService</a></p></section>
+<section id="v1-HandoffCapsule"><h3>HandoffCapsule</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>api_version<br><small>apiVersion</small></td><td>string</td></tr><tr><td>2</td><td>kind</td><td>string</td></tr><tr><td>3</td><td>metadata</td><td>CapsuleMetadata</td></tr><tr><td>4</td><td>origin</td><td>CapsuleOrigin</td></tr><tr><td>5</td><td>intent</td><td>CapsuleIntent</td></tr><tr><td>6</td><td>workspace</td><td>CapsuleWorkspace</td></tr><tr><td>7</td><td>security</td><td>SecurityProfile</td></tr><tr><td>8</td><td>evidence</td><td>EvidencePolicy</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-CapsuleMetadata"><h3>CapsuleMetadata</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>string</td></tr><tr><td>2</td><td>title</td><td>string</td></tr><tr><td>3</td><td>classification</td><td>string</td></tr><tr><td>4</td><td>labels</td><td>repeated string</td></tr><tr><td>5</td><td>protocol_version<br><small>protocolVersion</small></td><td>string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-CapsuleOrigin"><h3>CapsuleOrigin</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>surface</td><td>string</td></tr><tr><td>2</td><td>raw_chat_included<br><small>rawChatIncluded</small></td><td>bool</td></tr><tr><td>3</td><td>redaction_profile<br><small>redactionProfile</small></td><td>string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-CapsuleIntent"><h3>CapsuleIntent</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>mode</td><td>string</td></tr><tr><td>2</td><td>summary</td><td>string</td></tr><tr><td>3</td><td>prompt_ref<br><small>promptRef</small></td><td>string</td></tr><tr><td>4</td><td>acceptance_ref<br><small>acceptanceRef</small></td><td>string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-CapsuleWorkspace"><h3>CapsuleWorkspace</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>scm_provider<br><small>scmProvider</small></td><td>string</td></tr><tr><td>2</td><td>repository</td><td>string</td></tr><tr><td>3</td><td>base_branch<br><small>baseBranch</small></td><td>string</td></tr><tr><td>4</td><td>work_branch<br><small>workBranch</small></td><td>string</td></tr><tr><td>5</td><td>allowed_paths<br><small>allowedPaths</small></td><td>repeated string</td></tr><tr><td>6</td><td>denied_paths<br><small>deniedPaths</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-SecurityProfile"><h3>SecurityProfile</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>gal</td><td>uint32</td></tr><tr><td>2</td><td>secrets_allowed<br><small>secretsAllowed</small></td><td>bool</td></tr><tr><td>3</td><td>network_policy<br><small>networkPolicy</small></td><td>string</td></tr><tr><td>4</td><td>require_human_approval_for<br><small>requireHumanApprovalFor</small></td><td>repeated string</td></tr><tr><td>5</td><td>denied_actions<br><small>deniedActions</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-EvidencePolicy"><h3>EvidencePolicy</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>required</td><td>repeated string</td></tr><tr><td>2</td><td>signed_receipt_required<br><small>signedReceiptRequired</small></td><td>bool</td></tr><tr><td>3</td><td>slsa_required<br><small>slsaRequired</small></td><td>bool</td></tr><tr><td>4</td><td>sbom_required<br><small>sbomRequired</small></td><td>bool</td></tr><tr><td>5</td><td>ai_bom_required<br><small>aiBomRequired</small></td><td>bool</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-TargetManifest"><h3>TargetManifest</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>repository</td><td>string</td></tr><tr><td>2</td><td>base_branch<br><small>baseBranch</small></td><td>string</td></tr><tr><td>3</td><td>work_branch<br><small>workBranch</small></td><td>string</td></tr><tr><td>4</td><td>allowed_paths<br><small>allowedPaths</small></td><td>repeated string</td></tr><tr><td>5</td><td>denied_paths<br><small>deniedPaths</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-HandoffAuthorization"><h3>HandoffAuthorization</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>actor</td><td>string</td></tr><tr><td>2</td><td>approver</td><td>string</td></tr><tr><td>3</td><td>workspace</td><td>string</td></tr><tr><td>4</td><td>decision</td><td>string</td></tr><tr><td>5</td><td>reason</td><td>string</td></tr><tr><td>6</td><td>approved_at<br><small>approvedAt</small></td><td>string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-HandoffReceipt"><h3>HandoffReceipt</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>id</td><td>string</td></tr><tr><td>2</td><td>capsule_id<br><small>capsuleId</small></td><td>string</td></tr><tr><td>3</td><td>digest</td><td>string</td></tr><tr><td>4</td><td>issued_at<br><small>issuedAt</small></td><td>string</td></tr><tr><td>5</td><td>signature</td><td>optional string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-EvaluateCapsuleRequest"><h3>EvaluateCapsuleRequest</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>capsule</td><td>HandoffCapsule</td></tr><tr><td>2</td><td>target</td><td>TargetManifest</td></tr><tr><td>3</td><td>actor</td><td>string</td></tr><tr><td>4</td><td>workspace</td><td>string</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-EvaluateCapsuleResponse"><h3>EvaluateCapsuleResponse</h3><table><caption>oacp.v1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>authorized</td><td>bool</td></tr><tr><td>2</td><td>reason</td><td>string</td></tr><tr><td>3</td><td>receipt</td><td>optional HandoffReceipt</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v1-HandoffBrokerService"><h3>HandoffBrokerService</h3><table><caption>oacp.v1 · service</caption><thead><tr><th scope="col">Method</th><th scope="col">Request</th><th scope="col">Response</th></tr></thead><tbody>
+<tr><td>EvaluateCapsule</td><td>EvaluateCapsuleRequest</td><td>EvaluateCapsuleResponse</td></tr>
+</tbody></table><a href="#v1">Package index</a></section>
+<section id="v3alpha1"><h2>oacp.v3alpha1</h2><p>oacp/v3alpha1/continuity.proto</p><p><a href="#v3alpha1-ContentReference">ContentReference</a> · <a href="#v3alpha1-Digest">Digest</a> · <a href="#v3alpha1-DigestAlgorithm">DigestAlgorithm</a> · <a href="#v3alpha1-SignedRecordReference">SignedRecordReference</a> · <a href="#v3alpha1-PrincipalReference">PrincipalReference</a> · <a href="#v3alpha1-PolicyReference">PolicyReference</a> · <a href="#v3alpha1-ExternalRecordReference">ExternalRecordReference</a> · <a href="#v3alpha1-WorkIdentity">WorkIdentity</a> · <a href="#v3alpha1-WorkIntent">WorkIntent</a> · <a href="#v3alpha1-AcceptanceCriterion">AcceptanceCriterion</a> · <a href="#v3alpha1-SubjectBinding">SubjectBinding</a> · <a href="#v3alpha1-GitRevision">GitRevision</a> · <a href="#v3alpha1-GitObjectFormat">GitObjectFormat</a> · <a href="#v3alpha1-DecisionRecord">DecisionRecord</a> · <a href="#v3alpha1-ProgressClaim">ProgressClaim</a> · <a href="#v3alpha1-ClaimBasis">ClaimBasis</a> · <a href="#v3alpha1-EvidenceObligation">EvidenceObligation</a> · <a href="#v3alpha1-ObligationState">ObligationState</a> · <a href="#v3alpha1-HandoffRestrictions">HandoffRestrictions</a> · <a href="#v3alpha1-WorkspacePathScope">WorkspacePathScope</a> · <a href="#v3alpha1-DisclosureProfile">DisclosureProfile</a> · <a href="#v3alpha1-FidelityEntry">FidelityEntry</a> · <a href="#v3alpha1-FidelityAxis">FidelityAxis</a> · <a href="#v3alpha1-FidelityStatus">FidelityStatus</a> · <a href="#v3alpha1-ContinuationCapsule">ContinuationCapsule</a> · <a href="#v3alpha1-HandoffOffer">HandoffOffer</a> · <a href="#v3alpha1-HandoffDisposition">HandoffDisposition</a> · <a href="#v3alpha1-HandoffDecision">HandoffDecision</a> · <a href="#v3alpha1-ContinuityIssue">ContinuityIssue</a> · <a href="#v3alpha1-IssueCode">IssueCode</a> · <a href="#v3alpha1-SubjectObservation">SubjectObservation</a> · <a href="#v3alpha1-SubjectMatch">SubjectMatch</a> · <a href="#v3alpha1-ReconciliationEvent">ReconciliationEvent</a> · <a href="#v3alpha1-ActivationEvent">ActivationEvent</a> · <a href="#v3alpha1-ProgressEvent">ProgressEvent</a> · <a href="#v3alpha1-RevisionEvent">RevisionEvent</a> · <a href="#v3alpha1-CompletionReportEvent">CompletionReportEvent</a> · <a href="#v3alpha1-VerificationEvent">VerificationEvent</a> · <a href="#v3alpha1-VerificationOutcome">VerificationOutcome</a> · <a href="#v3alpha1-ClosureEvent">ClosureEvent</a> · <a href="#v3alpha1-ClosureOutcome">ClosureOutcome</a> · <a href="#v3alpha1-InterruptionEvent">InterruptionEvent</a> · <a href="#v3alpha1-InterruptionKind">InterruptionKind</a> · <a href="#v3alpha1-ExpiryEvent">ExpiryEvent</a> · <a href="#v3alpha1-RevocationEvent">RevocationEvent</a> · <a href="#v3alpha1-RevocationReason">RevocationReason</a> · <a href="#v3alpha1-ContinuationReceipt">ContinuationReceipt</a> · <a href="#v3alpha1-InspectRequest">InspectRequest</a> · <a href="#v3alpha1-InspectResponse">InspectResponse</a> · <a href="#v3alpha1-OfferRequest">OfferRequest</a> · <a href="#v3alpha1-OfferResponse">OfferResponse</a> · <a href="#v3alpha1-ReportRequest">ReportRequest</a> · <a href="#v3alpha1-ReportResponse">ReportResponse</a> · <a href="#v3alpha1-ContinuityService">ContinuityService</a></p></section>
+<section id="v3alpha1-ContentReference"><h3>ContentReference</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>digest</td><td>Digest</td></tr><tr><td>2</td><td>size_bytes<br><small>sizeBytes</small></td><td>optional uint64</td></tr><tr><td>3</td><td>media_type<br><small>mediaType</small></td><td>string</td></tr><tr><td>4</td><td>locator</td><td>optional string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-Digest"><h3>Digest</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>algorithm</td><td>DigestAlgorithm</td></tr><tr><td>2</td><td>value</td><td>bytes</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-DigestAlgorithm"><h3>DigestAlgorithm</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>DIGEST_ALGORITHM_UNSPECIFIED</td></tr><tr><td>1</td><td>DIGEST_ALGORITHM_SHA256</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-SignedRecordReference"><h3>SignedRecordReference</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>payload</td><td>ContentReference</td></tr><tr><td>2</td><td>envelope</td><td>ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-PrincipalReference"><h3>PrincipalReference</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>trust_domain<br><small>trustDomain</small></td><td>string</td></tr><tr><td>2</td><td>principal_id<br><small>principalId</small></td><td>string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-PolicyReference"><h3>PolicyReference</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>policy_id<br><small>policyId</small></td><td>string</td></tr><tr><td>2</td><td>epoch</td><td>string</td></tr><tr><td>3</td><td>policy_snapshot<br><small>policySnapshot</small></td><td>ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ExternalRecordReference"><h3>ExternalRecordReference</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>record</td><td>ContentReference</td></tr><tr><td>2</td><td>issuer</td><td>PrincipalReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-WorkIdentity"><h3>WorkIdentity</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>continuity_id<br><small>continuityId</small></td><td>string</td></tr><tr><td>2</td><td>work_unit_id<br><small>workUnitId</small></td><td>string</td></tr><tr><td>3</td><td>capsule_id<br><small>capsuleId</small></td><td>string</td></tr><tr><td>4</td><td>revision</td><td>uint64</td></tr><tr><td>5</td><td>parents</td><td>repeated ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-WorkIntent"><h3>WorkIntent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>objective</td><td>string</td></tr><tr><td>2</td><td>acceptance_criteria<br><small>acceptanceCriteria</small></td><td>repeated AcceptanceCriterion</td></tr><tr><td>3</td><td>constraints</td><td>repeated string</td></tr><tr><td>4</td><td>standing_intent<br><small>standingIntent</small></td><td>ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-AcceptanceCriterion"><h3>AcceptanceCriterion</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>criterion_id<br><small>criterionId</small></td><td>string</td></tr><tr><td>2</td><td>description</td><td>string</td></tr><tr><td>3</td><td>obligation_ids<br><small>obligationIds</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-SubjectBinding"><h3>SubjectBinding</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>subject_id<br><small>subjectId</small></td><td>string</td></tr><tr><td>2</td><td>git</td><td>GitRevision · oneof revision</td></tr><tr><td>3</td><td>artifact</td><td>ContentReference · oneof revision</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-GitRevision"><h3>GitRevision</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>object_format<br><small>objectFormat</small></td><td>GitObjectFormat</td></tr><tr><td>2</td><td>commit_oid<br><small>commitOid</small></td><td>bytes</td></tr><tr><td>3</td><td>tree_oid<br><small>treeOid</small></td><td>bytes</td></tr><tr><td>4</td><td>branch_hint<br><small>branchHint</small></td><td>optional string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-GitObjectFormat"><h3>GitObjectFormat</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>GIT_OBJECT_FORMAT_UNSPECIFIED</td></tr><tr><td>1</td><td>GIT_OBJECT_FORMAT_SHA1</td></tr><tr><td>2</td><td>GIT_OBJECT_FORMAT_SHA256</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-DecisionRecord"><h3>DecisionRecord</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>decision_id<br><small>decisionId</small></td><td>string</td></tr><tr><td>2</td><td>summary</td><td>string</td></tr><tr><td>3</td><td>source</td><td>ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ProgressClaim"><h3>ProgressClaim</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>claim_id<br><small>claimId</small></td><td>string</td></tr><tr><td>2</td><td>summary</td><td>string</td></tr><tr><td>3</td><td>basis</td><td>ClaimBasis</td></tr><tr><td>4</td><td>observations</td><td>repeated ExternalRecordReference</td></tr><tr><td>5</td><td>verifier_result<br><small>verifierResult</small></td><td>ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ClaimBasis"><h3>ClaimBasis</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>CLAIM_BASIS_UNSPECIFIED</td></tr><tr><td>1</td><td>CLAIM_BASIS_ASSERTED</td></tr><tr><td>2</td><td>CLAIM_BASIS_OBSERVED</td></tr><tr><td>3</td><td>CLAIM_BASIS_VERIFIED</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-EvidenceObligation"><h3>EvidenceObligation</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>obligation_id<br><small>obligationId</small></td><td>string</td></tr><tr><td>2</td><td>description</td><td>string</td></tr><tr><td>3</td><td>evidence_type<br><small>evidenceType</small></td><td>string</td></tr><tr><td>4</td><td>state</td><td>ObligationState</td></tr><tr><td>5</td><td>evidence</td><td>repeated ExternalRecordReference</td></tr><tr><td>6</td><td>assessment</td><td>ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ObligationState"><h3>ObligationState</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>OBLIGATION_STATE_UNSPECIFIED</td></tr><tr><td>1</td><td>OBLIGATION_STATE_OPEN</td></tr><tr><td>2</td><td>OBLIGATION_STATE_SUBMITTED</td></tr><tr><td>3</td><td>OBLIGATION_STATE_SATISFIED</td></tr><tr><td>4</td><td>OBLIGATION_STATE_REOPENED</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-HandoffRestrictions"><h3>HandoffRestrictions</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>prohibited_effects<br><small>prohibitedEffects</small></td><td>repeated string</td></tr><tr><td>2</td><td>prohibited_resources<br><small>prohibitedResources</small></td><td>repeated string</td></tr><tr><td>3</td><td>human_approval_required_for<br><small>humanApprovalRequiredFor</small></td><td>repeated string</td></tr><tr><td>4</td><td>source_policies<br><small>sourcePolicies</small></td><td>repeated PolicyReference</td></tr><tr><td>5</td><td>additional_constraints<br><small>additionalConstraints</small></td><td>repeated ContentReference</td></tr><tr><td>6</td><td>workspace_paths<br><small>workspacePaths</small></td><td>repeated WorkspacePathScope</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-WorkspacePathScope"><h3>WorkspacePathScope</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>subject_id<br><small>subjectId</small></td><td>string</td></tr><tr><td>2</td><td>allowed_paths<br><small>allowedPaths</small></td><td>repeated string</td></tr><tr><td>3</td><td>denied_paths<br><small>deniedPaths</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-DisclosureProfile"><h3>DisclosureProfile</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>classification</td><td>string</td></tr><tr><td>2</td><td>recipient_trust_domain<br><small>recipientTrustDomain</small></td><td>string</td></tr><tr><td>3</td><td>purpose</td><td>string</td></tr><tr><td>4</td><td>permitted_localities<br><small>permittedLocalities</small></td><td>repeated string</td></tr><tr><td>5</td><td>retain_until<br><small>retainUntil</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>6</td><td>release_decision<br><small>releaseDecision</small></td><td>ExternalRecordReference</td></tr><tr><td>7</td><td>handling_requirements<br><small>handlingRequirements</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-FidelityEntry"><h3>FidelityEntry</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>axis</td><td>FidelityAxis</td></tr><tr><td>2</td><td>status</td><td>FidelityStatus</td></tr><tr><td>3</td><td>detail</td><td>string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-FidelityAxis"><h3>FidelityAxis</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>FIDELITY_AXIS_UNSPECIFIED</td></tr><tr><td>1</td><td>FIDELITY_AXIS_CONTEXT</td></tr><tr><td>2</td><td>FIDELITY_AXIS_SUBJECT</td></tr><tr><td>3</td><td>FIDELITY_AXIS_RESTRICTIONS</td></tr><tr><td>4</td><td>FIDELITY_AXIS_EVIDENCE</td></tr><tr><td>5</td><td>FIDELITY_AXIS_TOOLS</td></tr><tr><td>6</td><td>FIDELITY_AXIS_MODALITIES</td></tr><tr><td>7</td><td>FIDELITY_AXIS_RUNTIME_STATE</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-FidelityStatus"><h3>FidelityStatus</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>FIDELITY_STATUS_UNSPECIFIED</td></tr><tr><td>1</td><td>FIDELITY_STATUS_PRESERVED</td></tr><tr><td>2</td><td>FIDELITY_STATUS_PARTIAL</td></tr><tr><td>3</td><td>FIDELITY_STATUS_UNAVAILABLE</td></tr><tr><td>4</td><td>FIDELITY_STATUS_NOT_APPLICABLE</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ContinuationCapsule"><h3>ContinuationCapsule</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>identity</td><td>WorkIdentity</td></tr><tr><td>2</td><td>source</td><td>PrincipalReference</td></tr><tr><td>3</td><td>created_at<br><small>createdAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>4</td><td>expires_at<br><small>expiresAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>5</td><td>intent</td><td>WorkIntent</td></tr><tr><td>6</td><td>subjects</td><td>repeated SubjectBinding</td></tr><tr><td>7</td><td>checkpoint</td><td>ContentReference</td></tr><tr><td>8</td><td>artifacts</td><td>repeated ContentReference</td></tr><tr><td>9</td><td>decisions</td><td>repeated DecisionRecord</td></tr><tr><td>10</td><td>claims</td><td>repeated ProgressClaim</td></tr><tr><td>11</td><td>obligations</td><td>repeated EvidenceObligation</td></tr><tr><td>12</td><td>unresolved_issues<br><small>unresolvedIssues</small></td><td>repeated string</td></tr><tr><td>13</td><td>restrictions</td><td>HandoffRestrictions</td></tr><tr><td>14</td><td>disclosure</td><td>DisclosureProfile</td></tr><tr><td>15</td><td>fidelity</td><td>repeated FidelityEntry</td></tr><tr><td>16</td><td>disclosure_projection_digest<br><small>disclosureProjectionDigest</small></td><td>Digest</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-HandoffOffer"><h3>HandoffOffer</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>offer_id<br><small>offerId</small></td><td>string</td></tr><tr><td>2</td><td>idempotency_key<br><small>idempotencyKey</small></td><td>string</td></tr><tr><td>3</td><td>nonce</td><td>bytes</td></tr><tr><td>4</td><td>sender</td><td>PrincipalReference</td></tr><tr><td>5</td><td>intended_receiver<br><small>intendedReceiver</small></td><td>PrincipalReference</td></tr><tr><td>6</td><td>capsule</td><td>SignedRecordReference</td></tr><tr><td>7</td><td>purpose</td><td>string</td></tr><tr><td>8</td><td>issued_at<br><small>issuedAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>9</td><td>expires_at<br><small>expiresAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>10</td><td>requested_effect_classes<br><small>requestedEffectClasses</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-HandoffDisposition"><h3>HandoffDisposition</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>HANDOFF_DISPOSITION_UNSPECIFIED</td></tr><tr><td>1</td><td>HANDOFF_DISPOSITION_ACCEPTED_AS_DATA</td></tr><tr><td>2</td><td>HANDOFF_DISPOSITION_DEFERRED</td></tr><tr><td>3</td><td>HANDOFF_DISPOSITION_REJECTED</td></tr><tr><td>4</td><td>HANDOFF_DISPOSITION_QUARANTINED</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-HandoffDecision"><h3>HandoffDecision</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>decision_id<br><small>decisionId</small></td><td>string</td></tr><tr><td>2</td><td>offer</td><td>ContentReference</td></tr><tr><td>3</td><td>capsule</td><td>ContentReference</td></tr><tr><td>4</td><td>receiver</td><td>PrincipalReference</td></tr><tr><td>5</td><td>disposition</td><td>HandoffDisposition</td></tr><tr><td>6</td><td>decided_at<br><small>decidedAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>7</td><td>issues</td><td>repeated ContinuityIssue</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ContinuityIssue"><h3>ContinuityIssue</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>code</td><td>IssueCode</td></tr><tr><td>2</td><td>affected_id<br><small>affectedId</small></td><td>string</td></tr><tr><td>3</td><td>detail</td><td>optional string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-IssueCode"><h3>IssueCode</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>ISSUE_CODE_UNSPECIFIED</td></tr><tr><td>1</td><td>ISSUE_CODE_UNSUPPORTED_PROFILE</td></tr><tr><td>2</td><td>ISSUE_CODE_INVALID_RECORD</td></tr><tr><td>3</td><td>ISSUE_CODE_UNTRUSTED_ISSUER</td></tr><tr><td>4</td><td>ISSUE_CODE_WRONG_AUDIENCE</td></tr><tr><td>5</td><td>ISSUE_CODE_RELEASE_DENIED</td></tr><tr><td>6</td><td>ISSUE_CODE_EXPIRED</td></tr><tr><td>7</td><td>ISSUE_CODE_REVOKED</td></tr><tr><td>8</td><td>ISSUE_CODE_STALE_TRUST</td></tr><tr><td>9</td><td>ISSUE_CODE_REPLAY_CONFLICT</td></tr><tr><td>10</td><td>ISSUE_CODE_FIDELITY_LOSS</td></tr><tr><td>11</td><td>ISSUE_CODE_SUBJECT_MISMATCH</td></tr><tr><td>12</td><td>ISSUE_CODE_SUBJECT_UNAVAILABLE</td></tr><tr><td>13</td><td>ISSUE_CODE_EVIDENCE_UNAVAILABLE</td></tr><tr><td>14</td><td>ISSUE_CODE_POLICY_EPOCH_CHANGED</td></tr><tr><td>15</td><td>ISSUE_CODE_ADMISSION_REQUIRED</td></tr><tr><td>16</td><td>ISSUE_CODE_OWNERSHIP_IN_DOUBT</td></tr><tr><td>17</td><td>ISSUE_CODE_LINEAGE_CONFLICT</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-SubjectObservation"><h3>SubjectObservation</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>subject_id<br><small>subjectId</small></td><td>string</td></tr><tr><td>2</td><td>observed</td><td>SubjectBinding</td></tr><tr><td>3</td><td>match</td><td>SubjectMatch</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-SubjectMatch"><h3>SubjectMatch</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>SUBJECT_MATCH_UNSPECIFIED</td></tr><tr><td>1</td><td>SUBJECT_MATCH_MATCHED</td></tr><tr><td>2</td><td>SUBJECT_MATCH_MISMATCHED</td></tr><tr><td>3</td><td>SUBJECT_MATCH_UNAVAILABLE</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ReconciliationEvent"><h3>ReconciliationEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>subjects</td><td>repeated SubjectObservation</td></tr><tr><td>2</td><td>issues</td><td>repeated ContinuityIssue</td></tr><tr><td>3</td><td>open_obligation_ids<br><small>openObligationIds</small></td><td>repeated string</td></tr><tr><td>4</td><td>destination_policies<br><small>destinationPolicies</small></td><td>repeated PolicyReference</td></tr><tr><td>5</td><td>trust_status_records<br><small>trustStatusRecords</small></td><td>repeated ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ActivationEvent"><h3>ActivationEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>reconciliation_receipt<br><small>reconciliationReceipt</small></td><td>ContentReference</td></tr><tr><td>2</td><td>destination_admission<br><small>destinationAdmission</small></td><td>ExternalRecordReference</td></tr><tr><td>3</td><td>fenced_lease<br><small>fencedLease</small></td><td>ExternalRecordReference</td></tr><tr><td>4</td><td>effect_classes<br><small>effectClasses</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ProgressEvent"><h3>ProgressEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>claims</td><td>repeated ProgressClaim</td></tr><tr><td>2</td><td>obligations</td><td>repeated EvidenceObligation</td></tr><tr><td>3</td><td>checkpoint</td><td>ContentReference</td></tr><tr><td>4</td><td>effect_receipts<br><small>effectReceipts</small></td><td>repeated ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-RevisionEvent"><h3>RevisionEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>successor_capsule<br><small>successorCapsule</small></td><td>ContentReference</td></tr><tr><td>2</td><td>reconciliation_decision<br><small>reconciliationDecision</small></td><td>ExternalRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-CompletionReportEvent"><h3>CompletionReportEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>criterion_ids<br><small>criterionIds</small></td><td>repeated string</td></tr><tr><td>2</td><td>evidence</td><td>repeated ExternalRecordReference</td></tr><tr><td>3</td><td>open_obligation_ids<br><small>openObligationIds</small></td><td>repeated string</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-VerificationEvent"><h3>VerificationEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>completion_report<br><small>completionReport</small></td><td>ContentReference</td></tr><tr><td>2</td><td>verifier_result<br><small>verifierResult</small></td><td>ExternalRecordReference</td></tr><tr><td>3</td><td>outcome</td><td>VerificationOutcome</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-VerificationOutcome"><h3>VerificationOutcome</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>VERIFICATION_OUTCOME_UNSPECIFIED</td></tr><tr><td>1</td><td>VERIFICATION_OUTCOME_VERIFIED</td></tr><tr><td>2</td><td>VERIFICATION_OUTCOME_NOT_VERIFIED</td></tr><tr><td>3</td><td>VERIFICATION_OUTCOME_INCONCLUSIVE</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ClosureEvent"><h3>ClosureEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>outcome</td><td>ClosureOutcome</td></tr><tr><td>2</td><td>closure_decision<br><small>closureDecision</small></td><td>ExternalRecordReference</td></tr><tr><td>3</td><td>assessment</td><td>ExternalRecordReference</td></tr><tr><td>4</td><td>verification_receipt<br><small>verificationReceipt</small></td><td>ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ClosureOutcome"><h3>ClosureOutcome</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>CLOSURE_OUTCOME_UNSPECIFIED</td></tr><tr><td>1</td><td>CLOSURE_OUTCOME_ACCEPTED</td></tr><tr><td>2</td><td>CLOSURE_OUTCOME_ABANDONED</td></tr><tr><td>3</td><td>CLOSURE_OUTCOME_SUPERSEDED</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-InterruptionEvent"><h3>InterruptionEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>kind</td><td>InterruptionKind</td></tr><tr><td>2</td><td>issues</td><td>repeated ContinuityIssue</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-InterruptionKind"><h3>InterruptionKind</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>INTERRUPTION_KIND_UNSPECIFIED</td></tr><tr><td>1</td><td>INTERRUPTION_KIND_INTERRUPTED</td></tr><tr><td>2</td><td>INTERRUPTION_KIND_IN_DOUBT</td></tr><tr><td>3</td><td>INTERRUPTION_KIND_CONFLICT</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ExpiryEvent"><h3>ExpiryEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>deadline</td><td>google.protobuf.Timestamp</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-RevocationEvent"><h3>RevocationEvent</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>reason</td><td>RevocationReason</td></tr><tr><td>2</td><td>offer</td><td>ContentReference · oneof target</td></tr><tr><td>3</td><td>capsule</td><td>ContentReference · oneof target</td></tr><tr><td>4</td><td>destination_admission<br><small>destinationAdmission</small></td><td>ExternalRecordReference · oneof target</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-RevocationReason"><h3>RevocationReason</h3><table><caption>oacp.v3alpha1 · enum</caption><thead><tr><th scope="col">Value</th><th scope="col">Symbol</th></tr></thead><tbody>
+<tr><td>0</td><td>REVOCATION_REASON_UNSPECIFIED</td></tr><tr><td>1</td><td>REVOCATION_REASON_WITHDRAWN</td></tr><tr><td>2</td><td>REVOCATION_REASON_POLICY_CHANGED</td></tr><tr><td>3</td><td>REVOCATION_REASON_TRUST_WITHDRAWN</td></tr><tr><td>4</td><td>REVOCATION_REASON_SUPERSEDED</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ContinuationReceipt"><h3>ContinuationReceipt</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>receipt_id<br><small>receiptId</small></td><td>string</td></tr><tr><td>2</td><td>continuity_id<br><small>continuityId</small></td><td>string</td></tr><tr><td>3</td><td>offer</td><td>ContentReference</td></tr><tr><td>4</td><td>capsule</td><td>ContentReference</td></tr><tr><td>5</td><td>decision</td><td>ContentReference</td></tr><tr><td>6</td><td>issuer</td><td>PrincipalReference</td></tr><tr><td>7</td><td>issued_at<br><small>issuedAt</small></td><td>google.protobuf.Timestamp</td></tr><tr><td>8</td><td>predecessors</td><td>repeated ContentReference</td></tr><tr><td>9</td><td>reconciliation</td><td>ReconciliationEvent · oneof event</td></tr><tr><td>10</td><td>activation</td><td>ActivationEvent · oneof event</td></tr><tr><td>11</td><td>progress</td><td>ProgressEvent · oneof event</td></tr><tr><td>12</td><td>revision</td><td>RevisionEvent · oneof event</td></tr><tr><td>13</td><td>completion_report<br><small>completionReport</small></td><td>CompletionReportEvent · oneof event</td></tr><tr><td>14</td><td>verification</td><td>VerificationEvent · oneof event</td></tr><tr><td>15</td><td>closure</td><td>ClosureEvent · oneof event</td></tr><tr><td>16</td><td>interruption</td><td>InterruptionEvent · oneof event</td></tr><tr><td>17</td><td>expiry</td><td>ExpiryEvent · oneof event</td></tr><tr><td>18</td><td>revocation</td><td>RevocationEvent · oneof event</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-InspectRequest"><h3>InspectRequest</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>capsule</td><td>SignedRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-InspectResponse"><h3>InspectResponse</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>issues</td><td>repeated ContinuityIssue</td></tr><tr><td>2</td><td>fidelity</td><td>repeated FidelityEntry</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-OfferRequest"><h3>OfferRequest</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>offer</td><td>SignedRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-OfferResponse"><h3>OfferResponse</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>decision</td><td>SignedRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ReportRequest"><h3>ReportRequest</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>receipt</td><td>SignedRecordReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ReportResponse"><h3>ReportResponse</h3><table><caption>oacp.v3alpha1 · message</caption><thead><tr><th scope="col">Tag</th><th scope="col">Field</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td>1</td><td>recorded_receipt<br><small>recordedReceipt</small></td><td>ContentReference</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+<section id="v3alpha1-ContinuityService"><h3>ContinuityService</h3><table><caption>oacp.v3alpha1 · service</caption><thead><tr><th scope="col">Method</th><th scope="col">Request</th><th scope="col">Response</th></tr></thead><tbody>
+<tr><td>Inspect</td><td>InspectRequest</td><td>InspectResponse</td></tr><tr><td>Offer</td><td>OfferRequest</td><td>OfferResponse</td></tr><tr><td>Report</td><td>ReportRequest</td><td>ReportResponse</td></tr>
+</tbody></table><a href="#v3alpha1">Package index</a></section>
+</main>
+<aside class="ck-shell__margin evidence"><h2>On this page</h2><p><a href="#v1">Base</a></p><p><a href="#v3alpha1">Signed preview</a></p><p><a href="#v3alpha1-HandoffDecision">Decisions</a></p><p><a href="#v3alpha1-IssueCode">Issue codes</a></p><p><a href="#v3alpha1-ContinuationReceipt">Receipts</a></p><p><a href="manifest.txt">SHA-384 manifest</a></p></aside>
+<footer class="ck-shell__footer site-footer"><p>CKODEX Labs · Open Agent Continuity Protocol</p><p>Documentation only. No public software release or license grant.</p></footer>
+</div>
+</body>
+</html>

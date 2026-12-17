@@ -17,6 +17,7 @@
   <a class="wordmark site-target" href="./">CKODEX / OACP</a>
   <nav class="site-nav" aria-label="Documentation">
     <a class="site-target" href="#walkthrough">Walkthrough</a>
+    <a class="site-target" href="spec.html">Specification</a>
     <a class="site-target" href="#records">Records</a>
     <a class="site-target" href="#implement">Implement</a>
     <a class="site-target" href="#rollout">Rollout</a>
@@ -29,7 +30,7 @@
   <p class="site-kicker">Open Agent Continuity Protocol</p>
   <h1 id="title">Hand off work, not authority.</h1>
   <p class="lede">A coding agent hands off a documentation change at one Git revision. The receiver can accept the work as data. Publishing still requires its own authorization.</p>
-  <p class="site-scope"><strong>Public documentation only.</strong> An isolated fixture was tested. No public specification, runnable fixture, or production qualification is included.</p>
+  <p class="site-scope"><strong>Specification v1.1.</strong> Read the <a href="spec.html">base contract and optional signed profile</a>. No reference implementation has been designated.</p>
 </section>
 <section id="walkthrough" aria-labelledby="walkthrough-title">
   <h2 id="walkthrough-title">A receiving path, worked end to end</h2>
@@ -64,7 +65,7 @@
     <div><dt>Reconciliation</dt><dd>A check of the destination’s current state and trust evidence before relying on authority for an effect.</dd></div>
     <div><dt>Effect authorization</dt><dd>A separate, current grant for a specific operation at a specific destination. The capsule, offer, and adoption decision are not that grant.</dd></div>
   </dl>
-  <p>This guide is descriptive. It does not supply the wire format, signature encoding, error catalog, or a runnable conformance package.</p>
+  <p>The <a href="wire.html">wire dictionary</a> gives the exact field numbers and issue codes. Check the <a href="spec.html#vectors">worked cases</a> for expected outcomes.</p>
 </section>
 <section id="rollout" aria-labelledby="rollout-title">
   <h2 id="rollout-title">Upgrade readers before writers.</h2>
@@ -78,7 +79,7 @@
 </main>
 <aside class="ck-shell__margin evidence" aria-labelledby="evidence-title">
   <h2 id="evidence-title">Evidence margin</h2>
-  <section class="evidence-entry"><p class="site-kicker">Documentation</p><h3>Public overview</h3><p>Record roles are explained here. Wire schemas, fixtures, and source history are not included.</p></section>
+  <section class="evidence-entry"><p class="site-kicker">Documentation</p><h3>Specification v1.1</h3><p>The base and preview have distinct wire identities. <a href="manifest.txt">Check the document digests</a>.</p></section>
   <section class="evidence-entry"><p class="site-kicker">Scope of checks</p><h3>Isolated fixture</h3><p>Qualification checked decision preservation, duplicate-effect prevention, historical grant rejection, and strict-reader behavior.</p></section>
   <section class="evidence-entry"><p class="site-kicker">Not established</p><h3>Production behavior</h3><p>Live A2A, multi-writer journals, production trust distribution, and rollback were not qualified by the fixture.</p></section>
   <a class="ck-btn ck-btn--quiet site-target" href="https://github.com/ckodex-labs/ckx-oacp-docs">Documentation repository</a>
