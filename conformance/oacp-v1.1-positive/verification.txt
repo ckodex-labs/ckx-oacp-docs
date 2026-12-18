@@ -1,0 +1,1 @@
+PASS: 4 ProtoJSON byte round trips; 5 FIPS 204 signatures; 15 signature negatives; exact dependency links, projection and reconciliation; no authorization
