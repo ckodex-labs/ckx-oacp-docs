@@ -25,7 +25,8 @@ HTML is canonical. The Markdown files are derived, non-normative UTF-8 reading c
 - [Historical dictionary](wire.html#v3alpha1): historical verification only.
 
 ## Worked cases
-- [Synthetic decision](decision-vector.json): signature only, no adoption.
+- [Positive v1.1 exchange](conformance/oacp-v1.1-positive/README.md) covers data acceptance and reconciliation under fixture-only inputs. [Expected identities](conformance/oacp-v1.1-positive/manifest.json).
+- [Standalone decision](decision-vector.json) passes signature verification and fails record validation.
 - [Worked cases](spec.html#vectors): semantic examples.
 - [Fresh v1.1 offer, same protected effect](spec.html#cross-version-effect): reconcile without redispatch.
 - [Disclosure and authority](index.html#flow): illustrated handoff.
